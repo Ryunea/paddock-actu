@@ -25,34 +25,11 @@
     },
     {
       "position": 2,
-      "points": 396,
-      "race_wins": 1,
-      "podiums": 10,
-      "sprint_wins": 4,
-      "position_change": 0,
-      "last_positions": {
-        "POR": 2,
-        "QAT": 7,
-        "MAL": null
-      },
-      "rider": {
-        "full_name": "Jorge Martin",
-        "number": 89,
-        "country": "ES",
-        "uuid": "5b9af34e-da94-4ca2-9c4c-6be0fc8b1bbc"
-      },
-      "team": {
-        "name": "Aprilia Racing"
-      },
-      "manufacturer": "Aprilia"
-    },
-    {
-      "position": 3,
-      "points": 394,
+      "points": 406,
       "race_wins": 7,
       "podiums": 13,
-      "sprint_wins": 1,
-      "position_change": 0,
+      "sprint_wins": 2,
+      "position_change": 1,
       "last_positions": {
         "POR": 1,
         "QAT": 1,
@@ -70,8 +47,31 @@
       "manufacturer": "Aprilia"
     },
     {
+      "position": 3,
+      "points": 405,
+      "race_wins": 1,
+      "podiums": 10,
+      "sprint_wins": 4,
+      "position_change": -1,
+      "last_positions": {
+        "POR": 2,
+        "QAT": 7,
+        "MAL": null
+      },
+      "rider": {
+        "full_name": "Jorge Martin",
+        "number": 89,
+        "country": "ES",
+        "uuid": "5b9af34e-da94-4ca2-9c4c-6be0fc8b1bbc"
+      },
+      "team": {
+        "name": "Aprilia Racing"
+      },
+      "manufacturer": "Aprilia"
+    },
+    {
       "position": 4,
-      "points": 315,
+      "points": 318,
       "race_wins": 1,
       "podiums": 7,
       "sprint_wins": 2,
@@ -94,7 +94,7 @@
     },
     {
       "position": 5,
-      "points": 309,
+      "points": 315,
       "race_wins": 1,
       "podiums": 4,
       "sprint_wins": 0,
@@ -117,7 +117,7 @@
     },
     {
       "position": 6,
-      "points": 298,
+      "points": 303,
       "race_wins": 1,
       "podiums": 3,
       "sprint_wins": 0,
@@ -163,7 +163,7 @@
     },
     {
       "position": 8,
-      "points": 204,
+      "points": 208,
       "race_wins": 1,
       "podiums": 3,
       "sprint_wins": 1,
@@ -209,7 +209,7 @@
     },
     {
       "position": 10,
-      "points": 152,
+      "points": 159,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
@@ -255,7 +255,7 @@
     },
     {
       "position": 12,
-      "points": 127,
+      "points": 129,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
@@ -397,7 +397,7 @@
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
-      "position_change": 1,
+      "position_change": 0,
       "last_positions": {
         "POR": 13,
         "QAT": null,
@@ -420,7 +420,7 @@
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
-      "position_change": -1,
+      "position_change": 0,
       "last_positions": {
         "POR": null,
         "QAT": null,
@@ -535,30 +535,7 @@
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
-      "position_change": 0,
-      "last_positions": {
-        "POR": 18,
-        "QAT": null,
-        "MAL": null
-      },
-      "rider": {
-        "full_name": "Augusto Fernandez",
-        "number": 47,
-        "country": "ES",
-        "uuid": "eb7f90b1-9373-4089-b2f5-adbc234a3526"
-      },
-      "team": {
-        "name": "Prima Pramac Yamaha MotoGP"
-      },
-      "manufacturer": "Yamaha"
-    },
-    {
-      "position": 25,
-      "points": 5,
-      "race_wins": 0,
-      "podiums": 0,
-      "sprint_wins": 0,
-      "position_change": 0,
+      "position_change": 1,
       "last_positions": {
         "POR": 16,
         "QAT": null,
@@ -574,6 +551,29 @@
         "name": "Red Bull KTM Tech3"
       },
       "manufacturer": "KTM"
+    },
+    {
+      "position": 25,
+      "points": 6,
+      "race_wins": 0,
+      "podiums": 0,
+      "sprint_wins": 0,
+      "position_change": -1,
+      "last_positions": {
+        "POR": 18,
+        "QAT": null,
+        "MAL": null
+      },
+      "rider": {
+        "full_name": "Augusto Fernandez",
+        "number": 47,
+        "country": "ES",
+        "uuid": "eb7f90b1-9373-4089-b2f5-adbc234a3526"
+      },
+      "team": {
+        "name": "Prima Pramac Yamaha MotoGP"
+      },
+      "manufacturer": "Yamaha"
     },
     {
       "position": 26,

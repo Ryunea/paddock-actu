@@ -2,15 +2,15 @@
   "classification": [
     {
       "position": 1,
-      "points": 286.5,
+      "points": 302.5,
       "race_wins": 5,
-      "podiums": 10,
+      "podiums": 11,
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": 3,
         "POR": null,
-        "QAT": 6,
-        "MAL": 5
+        "QAT": 6
       },
       "rider": {
         "full_name": "Manuel Gonzalez",
@@ -25,15 +25,15 @@
     },
     {
       "position": 2,
-      "points": 282,
+      "points": 302,
       "race_wins": 4,
-      "podiums": 9,
+      "podiums": 10,
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": 2,
         "POR": 7,
-        "QAT": null,
-        "MAL": 4
+        "QAT": null
       },
       "rider": {
         "full_name": "Izan Guevara",
@@ -54,9 +54,9 @@
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": 5,
-        "QAT": 2,
-        "MAL": 8
+        "QAT": 2
       },
       "rider": {
         "full_name": "Ivan Ortola",
@@ -77,9 +77,9 @@
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": 6,
-        "QAT": 1,
-        "MAL": 2
+        "QAT": 1
       },
       "rider": {
         "full_name": "Daniel Holgado",
@@ -88,7 +88,7 @@
         "uuid": "845c70b2-fe9b-40b6-a558-692cf5f9e6da"
       },
       "team": {
-        "name": "CFMOTO Power Electronics Aspar Team"
+        "name": "CFMOTO Inde Aspar Team"
       },
       "manufacturer": "Kalex"
     },
@@ -100,9 +100,9 @@
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": 4,
-        "QAT": 4,
-        "MAL": 1
+        "QAT": 4
       },
       "rider": {
         "full_name": "David Alonso",
@@ -111,21 +111,21 @@
         "uuid": "96d9b2b4-a26b-427f-b76a-6e1294c341c0"
       },
       "team": {
-        "name": "CFMOTO Power Electronics Aspar Team"
+        "name": "CFMOTO Inde Aspar Team"
       },
       "manufacturer": "Kalex"
     },
     {
       "position": 6,
-      "points": 191,
-      "race_wins": 2,
-      "podiums": 5,
+      "points": 216,
+      "race_wins": 3,
+      "podiums": 6,
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": 1,
         "POR": 3,
-        "QAT": 7,
-        "MAL": 15
+        "QAT": 7
       },
       "rider": {
         "full_name": "Senna Agius",
@@ -140,15 +140,15 @@
     },
     {
       "position": 7,
-      "points": 162,
+      "points": 170,
       "race_wins": 1,
       "podiums": 5,
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": 8,
         "POR": null,
-        "QAT": 9,
-        "MAL": 14
+        "QAT": 9
       },
       "rider": {
         "full_name": "Filip Salac",
@@ -163,38 +163,15 @@
     },
     {
       "position": 8,
-      "points": 154.5,
-      "race_wins": 1,
-      "podiums": 2,
-      "sprint_wins": null,
-      "position_change": 1,
-      "last_positions": {
-        "POR": 2,
-        "QAT": 11,
-        "MAL": 12
-      },
-      "rider": {
-        "full_name": "Alonso Lopez",
-        "number": 21,
-        "country": "ES",
-        "uuid": "88ec0ae1-53e4-48d4-8c60-6b74210d7552"
-      },
-      "team": {
-        "name": "ITALJET Gresini Moto2"
-      },
-      "manufacturer": "Kalex"
-    },
-    {
-      "position": 9,
-      "points": 146,
+      "points": 156,
       "race_wins": 0,
       "podiums": 3,
       "sprint_wins": null,
-      "position_change": -1,
+      "position_change": 1,
       "last_positions": {
+        "VAL": 6,
         "POR": 17,
-        "QAT": 10,
-        "MAL": 9
+        "QAT": 10
       },
       "rider": {
         "full_name": "Celestino Vietti",
@@ -208,16 +185,39 @@
       "manufacturer": "Boscoscuro"
     },
     {
+      "position": 9,
+      "points": 154.5,
+      "race_wins": 1,
+      "podiums": 2,
+      "sprint_wins": null,
+      "position_change": -1,
+      "last_positions": {
+        "VAL": null,
+        "POR": 2,
+        "QAT": 11
+      },
+      "rider": {
+        "full_name": "Alonso Lopez",
+        "number": 21,
+        "country": "ES",
+        "uuid": "88ec0ae1-53e4-48d4-8c60-6b74210d7552"
+      },
+      "team": {
+        "name": "ITALJET Gresini Moto2"
+      },
+      "manufacturer": "Kalex"
+    },
+    {
       "position": 10,
-      "points": 122,
+      "points": 131,
       "race_wins": 1,
       "podiums": 2,
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": 7,
         "POR": 1,
-        "QAT": 5,
-        "MAL": 13
+        "QAT": 5
       },
       "rider": {
         "full_name": "Daniel Muñoz",
@@ -232,15 +232,15 @@
     },
     {
       "position": 11,
-      "points": 96.5,
+      "points": 98.5,
       "race_wins": 0,
       "podiums": 2,
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": 14,
         "POR": 9,
-        "QAT": null,
-        "MAL": 7
+        "QAT": null
       },
       "rider": {
         "full_name": "Collin Veijer",
@@ -255,15 +255,15 @@
     },
     {
       "position": 12,
-      "points": 90,
+      "points": 95,
       "race_wins": 0,
       "podiums": 2,
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": 11,
         "POR": 11,
-        "QAT": 3,
-        "MAL": 10
+        "QAT": 3
       },
       "rider": {
         "full_name": "Alex Escrig",
@@ -278,15 +278,15 @@
     },
     {
       "position": 13,
-      "points": 82.5,
+      "points": 88.5,
       "race_wins": 0,
       "podiums": 1,
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": 10,
         "POR": 19,
-        "QAT": 18,
-        "MAL": 16
+        "QAT": 18
       },
       "rider": {
         "full_name": "Tony Arbolino",
@@ -301,15 +301,15 @@
     },
     {
       "position": 14,
-      "points": 64,
+      "points": 75,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": null,
-      "position_change": 1,
+      "position_change": 0,
       "last_positions": {
+        "VAL": 5,
         "POR": 8,
-        "QAT": 12,
-        "MAL": 6
+        "QAT": 12
       },
       "rider": {
         "full_name": "Adrian Huertas",
@@ -324,15 +324,15 @@
     },
     {
       "position": 15,
-      "points": 61,
+      "points": 68,
       "race_wins": 0,
       "podiums": 1,
       "sprint_wins": null,
-      "position_change": -1,
+      "position_change": 0,
       "last_positions": {
+        "VAL": 9,
         "POR": null,
-        "QAT": 15,
-        "MAL": 17
+        "QAT": 15
       },
       "rider": {
         "full_name": "Barry Baltus",
@@ -353,9 +353,9 @@
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": 8,
-        "MAL": 11
+        "QAT": 8
       },
       "rider": {
         "full_name": "Jose Antonio Rueda",
@@ -370,15 +370,15 @@
     },
     {
       "position": 17,
-      "points": 47.5,
+      "points": 51.5,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": 12,
         "POR": 16,
-        "QAT": 21,
-        "MAL": null
+        "QAT": 21
       },
       "rider": {
         "full_name": "Deniz öncü",
@@ -399,9 +399,9 @@
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": 21,
-        "QAT": 13,
-        "MAL": 18
+        "QAT": 13
       },
       "rider": {
         "full_name": "Joe Roberts",
@@ -416,15 +416,15 @@
     },
     {
       "position": 19,
-      "points": 27,
+      "points": 40,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": 4,
         "POR": 23,
-        "QAT": 16,
-        "MAL": null
+        "QAT": 16
       },
       "rider": {
         "full_name": "Luca Lunetta",
@@ -439,38 +439,15 @@
     },
     {
       "position": 20,
-      "points": 26,
-      "race_wins": 0,
-      "podiums": 0,
-      "sprint_wins": null,
-      "position_change": 0,
-      "last_positions": {
-        "POR": 20,
-        "QAT": 14,
-        "MAL": null
-      },
-      "rider": {
-        "full_name": "Ayumu Sasaki",
-        "number": 71,
-        "country": "JP",
-        "uuid": "ae003ef7-aff4-4903-ab7a-0c40997baa0a"
-      },
-      "team": {
-        "name": "Momoven Idrofoglia RW Racing Team"
-      },
-      "manufacturer": "Kalex"
-    },
-    {
-      "position": 21,
-      "points": 24,
+      "points": 27,
       "race_wins": 0,
       "podiums": 1,
       "sprint_wins": null,
-      "position_change": 0,
+      "position_change": 1,
       "last_positions": {
+        "VAL": 13,
         "POR": 12,
-        "QAT": 20,
-        "MAL": 3
+        "QAT": 20
       },
       "rider": {
         "full_name": "Angel Piqueras",
@@ -484,6 +461,29 @@
       "manufacturer": "Kalex"
     },
     {
+      "position": 21,
+      "points": 26,
+      "race_wins": 0,
+      "podiums": 0,
+      "sprint_wins": null,
+      "position_change": -1,
+      "last_positions": {
+        "VAL": 18,
+        "POR": 20,
+        "QAT": 14
+      },
+      "rider": {
+        "full_name": "Ayumu Sasaki",
+        "number": 71,
+        "country": "JP",
+        "uuid": "ae003ef7-aff4-4903-ab7a-0c40997baa0a"
+      },
+      "team": {
+        "name": "Momoven Idrofoglia RW Racing Team"
+      },
+      "manufacturer": "Kalex"
+    },
+    {
       "position": 22,
       "points": 20.5,
       "race_wins": 0,
@@ -491,9 +491,9 @@
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": 20,
         "POR": 13,
-        "QAT": 19,
-        "MAL": 20
+        "QAT": 19
       },
       "rider": {
         "full_name": "Alberto Ferrandez",
@@ -508,38 +508,15 @@
     },
     {
       "position": 23,
-      "points": 20,
+      "points": 20.5,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": null,
-      "position_change": 2,
+      "position_change": 1,
       "last_positions": {
-        "POR": 10,
-        "QAT": null,
-        "MAL": 21
-      },
-      "rider": {
-        "full_name": "Zonta Vd Goorbergh",
-        "number": 84,
-        "country": "NL",
-        "uuid": "206c1c78-6d79-4e13-9568-5a90138ece2b"
-      },
-      "team": {
-        "name": "Momoven Idrofoglia RW Racing Team"
-      },
-      "manufacturer": "Kalex"
-    },
-    {
-      "position": 24,
-      "points": 19.5,
-      "race_wins": 0,
-      "podiums": 0,
-      "sprint_wins": null,
-      "position_change": -1,
-      "last_positions": {
+        "VAL": 15,
         "POR": 14,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Aron Canet",
@@ -553,16 +530,39 @@
       "manufacturer": "Boscoscuro"
     },
     {
-      "position": 25,
-      "points": 17,
+      "position": 24,
+      "points": 20,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": null,
       "position_change": -1,
       "last_positions": {
+        "VAL": 16,
+        "POR": 10,
+        "QAT": null
+      },
+      "rider": {
+        "full_name": "Zonta Vd Goorbergh",
+        "number": 84,
+        "country": "NL",
+        "uuid": "206c1c78-6d79-4e13-9568-5a90138ece2b"
+      },
+      "team": {
+        "name": "Momoven Idrofoglia RW Racing Team"
+      },
+      "manufacturer": "Kalex"
+    },
+    {
+      "position": 25,
+      "points": 17,
+      "race_wins": 0,
+      "podiums": 0,
+      "sprint_wins": null,
+      "position_change": 0,
+      "last_positions": {
+        "VAL": null,
         "POR": 24,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Taiyo Furusato",
@@ -583,9 +583,9 @@
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Sergio Garcia",
@@ -606,9 +606,9 @@
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": 17,
         "POR": 18,
-        "QAT": 22,
-        "MAL": null
+        "QAT": 22
       },
       "rider": {
         "full_name": "Mario Aji",
@@ -627,11 +627,11 @@
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": null,
-      "position_change": 1,
+      "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": 15,
-        "QAT": 17,
-        "MAL": 19
+        "QAT": 17
       },
       "rider": {
         "full_name": "Xabi Zurutuza",
@@ -650,11 +650,11 @@
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": null,
-      "position_change": -1,
+      "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Marcos Ramirez",
@@ -675,9 +675,9 @@
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Unai Orradre",
@@ -698,9 +698,9 @@
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Jorge Navarro",
@@ -719,34 +719,11 @@
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": null,
-      "position_change": 0,
-      "last_positions": {
-        "POR": null,
-        "QAT": null,
-        "MAL": null
-      },
-      "rider": {
-        "full_name": "Dennis Foggia",
-        "number": 8,
-        "country": "IT",
-        "uuid": "a90f6d5b-cba7-45cd-932e-308514518b80"
-      },
-      "team": {
-        "name": "BETA Tools SpeedRS Team"
-      },
-      "manufacturer": "Boscoscuro"
-    },
-    {
-      "position": 33,
-      "points": 0,
-      "race_wins": 0,
-      "podiums": 0,
-      "sprint_wins": null,
       "position_change": 1,
       "last_positions": {
+        "VAL": 19,
         "POR": 22,
-        "QAT": 23,
-        "MAL": 22
+        "QAT": 23
       },
       "rider": {
         "full_name": "Matteo Ferrari",
@@ -760,16 +737,39 @@
       "manufacturer": "Kalex"
     },
     {
-      "position": 34,
+      "position": 33,
       "points": 0,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": null,
       "position_change": -1,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
+      },
+      "rider": {
+        "full_name": "Dennis Foggia",
+        "number": 8,
+        "country": "IT",
+        "uuid": "a90f6d5b-cba7-45cd-932e-308514518b80"
+      },
+      "team": {
+        "name": "BETA Tools SpeedRS Team"
+      },
+      "manufacturer": "Boscoscuro"
+    },
+    {
+      "position": 34,
+      "points": 0,
+      "race_wins": 0,
+      "podiums": 0,
+      "sprint_wins": null,
+      "position_change": 0,
+      "last_positions": {
+        "VAL": null,
+        "POR": null,
+        "QAT": null
       },
       "rider": {
         "full_name": "Jacob Roulstone",
@@ -790,9 +790,9 @@
       "sprint_wins": null,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Milan Pawelec",

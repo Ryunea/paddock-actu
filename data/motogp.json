@@ -2,15 +2,15 @@
   "classification": [
     {
       "position": 1,
-      "points": 439,
+      "points": 459,
       "race_wins": 7,
-      "podiums": 8,
+      "podiums": 9,
       "sprint_wins": 10,
       "position_change": 0,
       "last_positions": {
+        "VAL": 2,
         "POR": 8,
-        "QAT": 2,
-        "MAL": 1
+        "QAT": 2
       },
       "rider": {
         "full_name": "Marc Marquez",
@@ -25,15 +25,15 @@
     },
     {
       "position": 2,
-      "points": 406,
+      "points": 419,
       "race_wins": 7,
       "podiums": 13,
       "sprint_wins": 2,
-      "position_change": 1,
+      "position_change": 0,
       "last_positions": {
+        "VAL": 4,
         "POR": 1,
-        "QAT": 1,
-        "MAL": 6
+        "QAT": 1
       },
       "rider": {
         "full_name": "Marco Bezzecchi",
@@ -48,15 +48,15 @@
     },
     {
       "position": 3,
-      "points": 405,
+      "points": 416,
       "race_wins": 1,
       "podiums": 10,
       "sprint_wins": 4,
-      "position_change": -1,
+      "position_change": 0,
       "last_positions": {
+        "VAL": 5,
         "POR": 2,
-        "QAT": 7,
-        "MAL": null
+        "QAT": 7
       },
       "rider": {
         "full_name": "Jorge Martin",
@@ -71,15 +71,15 @@
     },
     {
       "position": 4,
-      "points": 318,
+      "points": 334,
       "race_wins": 1,
-      "podiums": 7,
+      "podiums": 8,
       "sprint_wins": 2,
       "position_change": 0,
       "last_positions": {
+        "VAL": 3,
         "POR": null,
-        "QAT": 6,
-        "MAL": 2
+        "QAT": 6
       },
       "rider": {
         "full_name": "Pedro Acosta",
@@ -94,15 +94,15 @@
     },
     {
       "position": 5,
-      "points": 315,
+      "points": 325,
       "race_wins": 1,
       "podiums": 4,
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": 6,
         "POR": 5,
-        "QAT": 4,
-        "MAL": 4
+        "QAT": 4
       },
       "rider": {
         "full_name": "Ai Ogura",
@@ -117,15 +117,15 @@
     },
     {
       "position": 6,
-      "points": 303,
+      "points": 310,
       "race_wins": 1,
       "podiums": 3,
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": 9,
         "POR": 4,
-        "QAT": 8,
-        "MAL": 8
+        "QAT": 8
       },
       "rider": {
         "full_name": "Fabio Di Giannantonio",
@@ -140,15 +140,15 @@
     },
     {
       "position": 7,
-      "points": 283,
-      "race_wins": 1,
-      "podiums": 7,
+      "points": 308,
+      "race_wins": 2,
+      "podiums": 8,
       "sprint_wins": 2,
       "position_change": 0,
       "last_positions": {
+        "VAL": 1,
         "POR": 3,
-        "QAT": 3,
-        "MAL": null
+        "QAT": 3
       },
       "rider": {
         "full_name": "Raul Fernandez",
@@ -169,9 +169,9 @@
       "sprint_wins": 1,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": 3
+        "QAT": null
       },
       "rider": {
         "full_name": "Alex Marquez",
@@ -192,9 +192,9 @@
       "sprint_wins": 1,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": 13
+        "QAT": null
       },
       "rider": {
         "full_name": "Francesco Bagnaia",
@@ -209,15 +209,15 @@
     },
     {
       "position": 10,
-      "points": 159,
+      "points": 167,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": 8,
         "POR": 11,
-        "QAT": 5,
-        "MAL": 5
+        "QAT": 5
       },
       "rider": {
         "full_name": "Enea Bastianini",
@@ -232,15 +232,15 @@
     },
     {
       "position": 11,
-      "points": 139,
+      "points": 148,
       "race_wins": 0,
       "podiums": 1,
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": 7,
         "POR": 6,
-        "QAT": 12,
-        "MAL": null
+        "QAT": 12
       },
       "rider": {
         "full_name": "Fermin Aldeguer",
@@ -261,9 +261,9 @@
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": 17,
         "POR": 7,
-        "QAT": null,
-        "MAL": 9
+        "QAT": null
       },
       "rider": {
         "full_name": "Brad Binder",
@@ -278,15 +278,15 @@
     },
     {
       "position": 13,
-      "points": 124,
+      "points": 125,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": 15,
         "POR": 9,
-        "QAT": null,
-        "MAL": 7
+        "QAT": null
       },
       "rider": {
         "full_name": "Luca Marini",
@@ -301,15 +301,15 @@
     },
     {
       "position": 14,
-      "points": 85,
+      "points": 87,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": 14,
         "POR": 12,
-        "QAT": null,
-        "MAL": 11
+        "QAT": null
       },
       "rider": {
         "full_name": "Fabio Quartararo",
@@ -324,15 +324,15 @@
     },
     {
       "position": 15,
-      "points": 78,
+      "points": 82,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": 12,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Diogo Moreira",
@@ -353,9 +353,9 @@
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": 16,
         "POR": 15,
-        "QAT": 11,
-        "MAL": 10
+        "QAT": 11
       },
       "rider": {
         "full_name": "Franco Morbidelli",
@@ -370,15 +370,15 @@
     },
     {
       "position": 17,
-      "points": 63,
+      "points": 66,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": 13,
         "POR": null,
-        "QAT": 9,
-        "MAL": null
+        "QAT": 9
       },
       "rider": {
         "full_name": "Johann Zarco",
@@ -393,38 +393,15 @@
     },
     {
       "position": 18,
-      "points": 34,
+      "points": 39,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
-      "position_change": 0,
+      "position_change": 1,
       "last_positions": {
-        "POR": 13,
-        "QAT": null,
-        "MAL": 16
-      },
-      "rider": {
-        "full_name": "Jack Miller",
-        "number": 43,
-        "country": "AU",
-        "uuid": "b0c1fea6-2dd5-4e26-8a18-0ac9fe6870e4"
-      },
-      "team": {
-        "name": "Prima Pramac Yamaha MotoGP"
-      },
-      "manufacturer": "Yamaha"
-    },
-    {
-      "position": 19,
-      "points": 33,
-      "race_wins": 0,
-      "podiums": 0,
-      "sprint_wins": 0,
-      "position_change": 0,
-      "last_positions": {
+        "VAL": 10,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Joan Mir",
@@ -438,6 +415,29 @@
       "manufacturer": "Honda"
     },
     {
+      "position": 19,
+      "points": 34,
+      "race_wins": 0,
+      "podiums": 0,
+      "sprint_wins": 0,
+      "position_change": -1,
+      "last_positions": {
+        "VAL": 20,
+        "POR": 13,
+        "QAT": null
+      },
+      "rider": {
+        "full_name": "Jack Miller",
+        "number": 43,
+        "country": "AU",
+        "uuid": "b0c1fea6-2dd5-4e26-8a18-0ac9fe6870e4"
+      },
+      "team": {
+        "name": "Prima Pramac Yamaha MotoGP"
+      },
+      "manufacturer": "Yamaha"
+    },
+    {
       "position": 20,
       "points": 31,
       "race_wins": 0,
@@ -445,9 +445,9 @@
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": 18,
         "POR": 14,
-        "QAT": null,
-        "MAL": 12
+        "QAT": null
       },
       "rider": {
         "full_name": "Alex Rins",
@@ -468,9 +468,9 @@
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": 10,
-        "QAT": 10,
-        "MAL": 15
+        "QAT": 10
       },
       "rider": {
         "full_name": "Iker Lecuona",
@@ -491,9 +491,9 @@
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Toprak Razgatlioglu",
@@ -514,9 +514,9 @@
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": 13,
-        "MAL": 14
+        "QAT": 13
       },
       "rider": {
         "full_name": "Maverick Viñales",
@@ -531,15 +531,15 @@
     },
     {
       "position": 24,
-      "points": 6,
+      "points": 11,
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
-      "position_change": 1,
+      "position_change": 0,
       "last_positions": {
+        "VAL": 11,
         "POR": 16,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Pol Espargaro",
@@ -558,11 +558,11 @@
       "race_wins": 0,
       "podiums": 0,
       "sprint_wins": 0,
-      "position_change": -1,
+      "position_change": 0,
       "last_positions": {
+        "VAL": 19,
         "POR": 18,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Augusto Fernandez",
@@ -583,9 +583,9 @@
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Somkiat Chantra",
@@ -606,9 +606,9 @@
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Takaaki Nakagami",
@@ -629,9 +629,9 @@
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": 17,
-        "QAT": 14,
-        "MAL": null
+        "QAT": 14
       },
       "rider": {
         "full_name": "Jake Dixon",
@@ -652,9 +652,9 @@
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Cal Crutchlow",
@@ -675,9 +675,9 @@
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Jonas Folger",
@@ -698,9 +698,9 @@
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Lorenzo Savadori",
@@ -721,9 +721,9 @@
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Michele Pirro",
@@ -744,9 +744,9 @@
       "sprint_wins": 0,
       "position_change": 0,
       "last_positions": {
+        "VAL": null,
         "POR": null,
-        "QAT": null,
-        "MAL": null
+        "QAT": null
       },
       "rider": {
         "full_name": "Aleix Espargaro",

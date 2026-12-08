@@ -6,7 +6,7 @@
 // l'article apparaît alors sur la fiche du GP dans le calendrier. À omettre pour un article hors GP.
 const ARTICLES = [
  {
-    slug: 'tests-valence',
+    slug: 'tests-2027',
     title: 'Résumé de la journée de tests sur le circuit de Valence',
     excerpt: 'Résumé complet de la journée de tests sur le circuit de Valence.',
     category: 'motogp',       

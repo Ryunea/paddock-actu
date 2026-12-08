@@ -5,7 +5,6 @@
 // gp : code court du Grand Prix concerné (shortname dans data/calendar.json : AUT, JPN, FRA...),
 // l'article apparaît alors sur la fiche du GP dans le calendrier. À omettre pour un article hors GP.
 const ARTICLES = [
- 
  {
     slug: 'tests-valence',
     title: 'Résumé de la journée de tests sur le circuit de Valence',

@@ -5,6 +5,17 @@
 // gp : code court du Grand Prix concerné (shortname dans data/calendar.json : AUT, JPN, FRA...),
 // l'article apparaît alors sur la fiche du GP dans le calendrier. À omettre pour un article hors GP.
 const ARTICLES = [
+ 
+ {
+    slug: 'tests-valence',
+    title: 'Résumé de la journée de tests sur le circuit de Valence',
+    excerpt: 'Résumé complet de la journée de tests sur le circuit de Valence.',
+    category: 'motogp',       
+    gp: 'VAL',                 
+    date: '2026-12-8',       
+    author: 'Lucas',
+    image: 'https://media3.woopic.com/api/v1/images/504%2Fsport%2FMedia365-Sport-News%2F6b1%2F918%2Ff4ee7f46a12fe68537f06849df%2Fmotogp-honda-quartararo-a-fait-ses-grands-debuts-sur-sa-nouvelle-moto%7Cfabio-quartararo-honda.jpg?format=400x250&facedetect=1&quality=85'
+   },
  {
     slug: 'sprint-mandalika',
     title: 'Résumé de la journée du vendredi et du samedi à Mandalika',

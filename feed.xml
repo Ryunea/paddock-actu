@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>PaddockActu</title>
+    <link>https://ryunea.github.io/paddock-actu/</link>
+    <description>L'actualité MotoGP, Moto2 et Moto3 en français.</description>
+    <language>fr</language>
+    <item>
+      <title>Résumé des tests 2027 sur le circuit de Valence</title>
+      <link>https://ryunea.github.io/paddock-actu/articles/tests-2027.html</link>
+      <guid isPermaLink="true">https://ryunea.github.io/paddock-actu/articles/tests-2027.html</guid>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+      <category>MotoGP</category>
+      <description>Résumé complet de la journée de tests sur le circuit de Valence.</description>
+    </item>
+    <item>
+      <title>Résumé de la séance d&#x27;essais, qualifications et de la sprint à Mandalika</title>
+      <link>https://ryunea.github.io/paddock-actu/articles/sprint-mandalika.html</link>
+      <guid isPermaLink="true">https://ryunea.github.io/paddock-actu/articles/sprint-mandalika.html</guid>
+      <pubDate>Sun, 11 Oct 2026 12:00:00 +0000</pubDate>
+      <category>MotoGP</category>
+      <description>Résumé complet de la journée du vendredi et du samedi sur le circuit de Mandalika.</description>
+    </item>
+    <item>
+      <title>Tests 850cc en Autriche</title>
+      <link>https://ryunea.github.io/paddock-actu/articles/850cc.html</link>
+      <guid isPermaLink="true">https://ryunea.github.io/paddock-actu/articles/850cc.html</guid>
+      <pubDate>Wed, 23 Sep 2026 12:00:00 +0000</pubDate>
+      <category>MotoGP</category>
+      <description>Résumé du dernier test privé 850cc sur le circuit de Spielberg.</description>
+    </item>
+    <item>
+      <title>Grand Prix d&#x27;Autriche : une première au Red Bull Ring</title>
+      <link>https://ryunea.github.io/paddock-actu/articles/gp-autriche-2026.html</link>
+      <guid isPermaLink="true">https://ryunea.github.io/paddock-actu/articles/gp-autriche-2026.html</guid>
+      <pubDate>Mon, 21 Sep 2026 12:00:00 +0000</pubDate>
+      <category>MotoGP</category>
+      <description>Résumé complet de la victoire de Pedro Acosta, du podium d&#x27;Aprilia et des rebondissements de la course.</description>
+    </item>
+    <item>
+      <title>Sprint mouvementé en Autriche</title>
+      <link>https://ryunea.github.io/paddock-actu/articles/sprint-autriche-2026.html</link>
+      <guid isPermaLink="true">https://ryunea.github.io/paddock-actu/articles/sprint-autriche-2026.html</guid>
+      <pubDate>Sun, 20 Sep 2026 12:00:00 +0000</pubDate>
+      <category>MotoGP</category>
+      <description>Résumé complet des essais, des qualifications et d&#x27;une course sprint folle au Red Bull Ring.</description>
+    </item>
+    <item>
+      <title>Preview Grand Prix d&#x27;Autriche</title>
+      <link>https://ryunea.github.io/paddock-actu/articles/preview-autriche-2026.html</link>
+      <guid isPermaLink="true">https://ryunea.github.io/paddock-actu/articles/preview-autriche-2026.html</guid>
+      <pubDate>Thu, 17 Sep 2026 12:00:00 +0000</pubDate>
+      <category>Paddock</category>
+      <description>Tout ce qu&#x27;il faut savoir avant le début du week-end en Autriche : transferts, retours et forfaits.</description>
+    </item>
+  </channel>
+</rss>

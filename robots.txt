@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ryunea.github.io/paddock-actu/sitemap.xml

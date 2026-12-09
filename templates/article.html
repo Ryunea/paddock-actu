@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+{{head}}
+
+    <!--
+        Article PaddockActu. Pour le modifier :
+          1. les balises "pa:" ci-dessous (titre, résumé, date AAAA-MM-JJ, catégorie, GP, auteur, image) ;
+          2. le texte entre les commentaires "contenu" plus bas (paragraphes <p>, intertitres <h2>, <strong>, <sup>...).
+        Tout le reste de la page est régénéré par scripts/build.py (automatiquement à chaque push).
+    -->
+    <meta name="pa:title" content="{{title}}">
+    <meta name="pa:excerpt" content="{{excerpt}}">
+    <meta name="pa:date" content="{{date}}">
+    <meta name="pa:category" content="{{category}}">
+    <meta name="pa:gp" content="{{gp}}">
+    <meta name="pa:author" content="{{author}}">
+    <meta name="pa:image" content="{{image}}">
+    <meta name="pa:image-alt" content="{{image_alt}}">
+
+    <title>{{title}} - PaddockActu</title>
+    <meta name="description" content="{{excerpt}}">
+    <link rel="canonical" href="{{url}}">
+    <meta property="og:site_name" content="PaddockActu">
+    <meta property="og:title" content="{{title}}">
+    <meta property="og:description" content="{{excerpt}}">
+    <meta property="og:image" content="{{image}}">
+    <meta property="og:url" content="{{url}}">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="{{date}}">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{{jsonld}}</script>
+</head>
+
+<body data-root="../" data-page="article" data-slug="{{slug}}" data-gp="{{gp}}" data-category="{{category}}">
+{{header}}
+    <main id="contenu" class="article-page">
+        <header class="article-hero">
+            <div class="article-hero-media" data-parallax>
+                <img src="{{image}}" alt="{{image_alt}}" width="1600" height="900" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="article-hero-body">
+                <a class="back-link" href="../#tous-les-articles">Tous les articles</a>
+                <p class="article-kicker"><a class="tag tag-{{category}}" href="../#tous-les-articles/{{category}}">{{category_label}}</a>{{gp_chip}}</p>
+                <h1 class="article-title" data-split>{{title}}</h1>
+                <p class="article-meta">Par <strong>{{author}}</strong>, le <time datetime="{{date}}">{{date_long}}</time><span class="read-time">{{read_time}} min de lecture</span></p>
+            </div>
+        </header>
+
+        <article class="prose">
+<!-- contenu -->
+{{content}}
+<!-- /contenu -->
+        </article>
+
+        <section class="related" aria-labelledby="related-title" hidden>
+            <h2 id="related-title" class="section-title">À lire aussi</h2>
+            <div class="related-grid"></div>
+        </section>
+    </main>
+{{footer}}
+</body>
+</html>

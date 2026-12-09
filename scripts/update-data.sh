@@ -11,14 +11,17 @@ trap 'rm -rf "$TMP"' EXIT
 mkdir -p data
 
 fetch() {
-    curl -sSf --retry 3 --retry-delay 5 -m 60 "$1"
+    # https uniquement (y compris après redirection) et taille plafonnée
+    curl -sSf --proto '=https' --proto-redir '=https' --max-filesize 20000000         --retry 3 --retry-delay 5 -m 60 "$1"
 }
 
 # Saison courante : l'UUID change chaque année, on ne le code pas en dur.
 fetch "$API/results/seasons" > "$TMP/seasons.json"
 SEASON=$(jq -r '[.[] | select(.current == true)][0].id' "$TMP/seasons.json")
 YEAR=$(jq -r '[.[] | select(.current == true)][0].year' "$TMP/seasons.json")
-if [ -z "$SEASON" ] || [ "$SEASON" = "null" ]; then
+# Les identifiants sont réinjectés dans des URL : on refuse tout ce qui n'a pas la forme attendue
+UUID_RE='^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+if ! [[ "$SEASON" =~ $UUID_RE ]] || ! [[ "$YEAR" =~ ^[0-9]{4}$ ]]; then
     echo "Saison courante introuvable" >&2
     exit 1
 fi
@@ -43,7 +46,7 @@ for cat in motogp moto2 moto3; do
         moto3)  pattern="Moto3" ;;
     esac
     CAT_ID=$(jq -r --arg p "$pattern" '[.[] | select(.name | test($p; "i"))][0].id' "$TMP/categories.json")
-    if [ -z "$CAT_ID" ] || [ "$CAT_ID" = "null" ]; then
+    if ! [[ "$CAT_ID" =~ $UUID_RE ]]; then
         echo "$cat : catégorie introuvable, fichier conservé" >&2
         continue
     fi

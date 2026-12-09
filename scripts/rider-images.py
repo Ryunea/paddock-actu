@@ -8,10 +8,11 @@ Dépendances : python3 + Pillow (pip install pillow).
 """
 import io
 import json
-import os
+import re
 import sys
 import urllib.request
 from pathlib import Path
+from urllib.parse import urlparse
 
 from PIL import Image
 
@@ -22,11 +23,30 @@ MANIFEST = ROOT / "data" / "riders.json"
 BUST_HEIGHT = 320
 HEAD_SIZE = 96
 
+# Garde-fous : les URL et identifiants viennent d'une API tierce, on ne leur fait pas confiance.
+UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+ALLOWED_HOSTS = {"api.motogp.pulselive.com", "photos.motogp.com", "resources.motogp.com"}
+MAX_BYTES = 25 * 1024 * 1024          # une photo officielle fait ~4 Mo
+Image.MAX_IMAGE_PIXELS = 40_000_000   # refuse les "bombes de décompression"
+
+
+def check_url(url):
+    """https uniquement, vers les domaines MotoGP : pas de file://, pas de serveur interne."""
+    parsed = urlparse(url or "")
+    if parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS:
+        raise ValueError(f"URL refusée : {url!r}")
+    return url
+
 
 def fetch(url, timeout=60):
-    req = urllib.request.Request(url, headers={"User-Agent": "PaddockActu/1.0"})
+    req = urllib.request.Request(check_url(url), headers={"User-Agent": "PaddockActu/1.0"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+        if urlparse(r.geturl()).hostname not in ALLOWED_HOSTS:  # redirection hors domaine
+            raise ValueError(f"redirection refusée : {r.geturl()!r}")
+        data = r.read(MAX_BYTES + 1)
+    if len(data) > MAX_BYTES:
+        raise ValueError("réponse trop volumineuse")
+    return data
 
 
 def profile_url(rider_uuid, season_year):
@@ -48,7 +68,10 @@ def alpha_bbox(img):
 
 
 def make_thumbnails(png_bytes, uuid):
-    img = Image.open(io.BytesIO(png_bytes)).convert("RGBA")
+    img = Image.open(io.BytesIO(png_bytes))
+    if img.format not in ("PNG", "WEBP", "JPEG"):
+        return False
+    img = img.convert("RGBA")
     box = alpha_bbox(img)
     if not box:
         return False
@@ -86,7 +109,8 @@ def main():
             continue
         for item in json.loads(path.read_text()).get("classification", []):
             rider = item.get("rider") or {}
-            if rider.get("uuid"):
+            # L'UUID sert de nom de fichier : on refuse tout ce qui n'en est pas un (../, /...)
+            if UUID_RE.match(str(rider.get("uuid") or "")):
                 riders[rider["uuid"]] = rider.get("full_name", "")
 
     updated, skipped, missing = 0, 0, 0
@@ -96,6 +120,11 @@ def main():
         except Exception as e:
             print(f"{name} : API indisponible ({e})", file=sys.stderr)
             source = manifest.get(uuid, {}).get("source")
+        try:
+            source = check_url(source) if source else None
+        except ValueError as e:
+            print(f"{name} : {e}", file=sys.stderr)
+            source = None
         if not source:
             missing += 1
             manifest.pop(uuid, None)
@@ -119,8 +148,9 @@ def main():
     for uuid in list(manifest):
         if uuid not in riders:
             manifest.pop(uuid)
-            for f in IMG_DIR.glob(f"{uuid}-*.webp"):
-                f.unlink()
+            if UUID_RE.match(uuid):
+                for f in IMG_DIR.glob(f"{uuid}-*.webp"):
+                    f.unlink()
 
     MANIFEST.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
     print(f"{updated} générées, {skipped} inchangées, {missing} sans photo")

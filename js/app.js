@@ -3,6 +3,7 @@
 // chargé à la première visite de la vue (import dynamique), les données aussi.
 import { $, $$ } from './lib/dom.js';
 import { animate, initScroll, intro, transition } from './lib/motion.js';
+import { initFx } from './lib/fx.js';
 import { moveIndicator } from './views/segmented.js';
 
 const SITE_TITLE = document.title;
@@ -108,7 +109,11 @@ function detectFlagEmoji() {
 
 detectFlagEmoji();
 initScroll();
+initFx();
 intro();
+
+// Pied de page commun à toutes les pages
+animate($('.site-footer'));
 
 if (page === 'home') {
     initRouter();

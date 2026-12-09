@@ -64,11 +64,11 @@ body {
     overflow-x: clip;
 }
 
-/* Grain d'asphalte : une texture fixe, jamais animée */
+/* Grain d'asphalte : une texture qui « vibre » comme une image de télé (transform seul) */
 body::before {
     content: '';
     position: fixed;
-    inset: 0;
+    inset: -50%;
     z-index: 0;
     pointer-events: none;
     opacity: 0.07;
@@ -744,6 +744,7 @@ button { font: inherit; color: inherit; }
 }
 .card:hover { border-color: var(--line-strong); }
 .card:hover::after { opacity: 1; }
+.card-media { transform: skewY(calc(var(--skew, 0deg) * 0.4)); transition: transform 0.2s linear; }
 
 .card-media {
     position: relative;
@@ -1229,6 +1230,8 @@ tr:nth-child(2) .c-pos, tr:nth-child(3) .c-pos { color: var(--bone); }
 /* ---------- Calendrier ---------- */
 
 .season-lap { margin-bottom: 2rem; padding: 2.25rem 0.5rem 0.5rem; overflow-x: auto; }
+/* La piste tient en largeur dès 760 px : pas de défilement (ni de barre) inutile */
+@media (min-width: 761px) { .season-lap { overflow-x: visible; } }
 .lap-track {
     position: relative;
     display: flex;
@@ -1613,8 +1616,7 @@ tr:nth-child(2) .c-pos, tr:nth-child(3) .c-pos { color: var(--bone); }
     margin: -0.5rem 0 2rem;
     padding: 0.25rem 0 0.5rem;
     overflow-x: auto;
-    scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-width: none; /* défilement à la molette géré dans years.js */
     mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
     -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
 }
@@ -1647,3 +1649,177 @@ tr:nth-child(2) .c-pos, tr:nth-child(3) .c-pos { color: var(--bone); }
 .year-chip[aria-current] { color: var(--bone); }
 .year-chip[aria-current]::after { transform: scaleX(1) skewX(var(--lean)); }
 .year-chip:focus-visible { outline: 2px solid var(--sector); outline-offset: -2px; }
+
+/* =====================================================================
+   Effets « bord de piste » (js/lib/fx.js)
+   ===================================================================== */
+
+/* Grain animé : 6 positions en boucle, aucune peinture (transform) */
+@keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    17% { transform: translate(-7%, 4%); }
+    33% { transform: translate(5%, -6%); }
+    50% { transform: translate(-3%, 8%); }
+    67% { transform: translate(8%, 2%); }
+    83% { transform: translate(-6%, -5%); }
+}
+body::before { animation: grain 0.9s steps(1) infinite; }
+
+/* Curseur : un point net et un anneau qui suit avec du retard */
+.cursor, .cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 200;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.has-cursor .cursor, .has-cursor .cursor-dot { opacity: 1; }
+.cursor-dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--bone);
+    mix-blend-mode: difference;
+}
+.cursor::before {
+    content: '';
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    margin: -18px 0 0 -18px;
+    border: 1.5px solid rgba(236, 234, 228, 0.55);
+    border-radius: 50%;
+    transition: transform 0.35s var(--ease-out), background 0.3s, border-color 0.3s;
+}
+.cursor.is-link::before { transform: scale(1.6); border-color: var(--sector); background: rgba(155, 77, 255, 0.12); }
+.cursor.is-read::before { transform: scale(2.4); border-color: transparent; background: var(--sector); }
+.cursor.is-down::before { transform: scale(0.7); }
+.cursor-label {
+    position: absolute;
+    transform: translate(-50%, -50%) scale(0.4);
+    font-size: 0.8125rem;
+    font-weight: 900;
+    font-style: italic;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.2s, transform 0.35s var(--ease-out);
+}
+.cursor.is-read .cursor-label { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* Aimantation (propriété translate : se cumule avec les transform existants) */
+.btn, .site-nav a, .year-chip, .seg-btn, .tower-more, .logo, .gp-prev, .gp-next, .back-link {
+    translate: var(--mgx, 0) var(--mgy, 0);
+    transition-property: translate, color, background, border-color, transform, gap, opacity;
+    transition-duration: 0.35s;
+    transition-timing-function: var(--ease-out);
+}
+
+/* Volet de changement de page : trois bandes penchées (violet, os, asphalte) */
+.wipe { position: fixed; inset: 0; z-index: 150; pointer-events: none; visibility: hidden; overflow: hidden; }
+.wipe.is-on { visibility: visible; }
+.wipe i {
+    position: absolute;
+    inset: 0 -40%;
+    transform: translateX(-130%) skewX(-18deg);
+}
+.wipe i:nth-child(1) { background: var(--sector); }
+.wipe i:nth-child(2) { background: var(--bone); }
+.wipe i:nth-child(3) { background: var(--asphalt); }
+
+/* Traînées de vitesse : n'apparaissent que si on défile vite (--speed, 0 à 1) */
+.speedlines {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: var(--speed, 0);
+    background:
+        repeating-linear-gradient(180deg, transparent 0 37px, rgba(236, 234, 228, 0.16) 37px 38px, transparent 38px 97px),
+        repeating-linear-gradient(180deg, transparent 0 61px, rgba(155, 77, 255, 0.35) 61px 63px, transparent 63px 151px);
+    mask-image: linear-gradient(90deg, #000, transparent 18%, transparent 82%, #000);
+    -webkit-mask-image: linear-gradient(90deg, #000, transparent 18%, transparent 82%, #000);
+}
+
+/* Cascades : lignes de classement, etc. */
+.js [data-stagger]:not(.is-staggered) > * { opacity: 0; }
+.is-staggered > * { animation: stagger-in 0.6s var(--ease-out) calc(var(--si, 0) * 38ms) both; }
+@keyframes stagger-in {
+    from { opacity: 0; transform: translateX(-40px) skewX(-8deg); }
+}
+
+/* Projecteur qui suit la souris */
+.stat { transition: background-color 0.3s; }
+.stat:hover, .cal-link:hover {
+    background-image: radial-gradient(280px circle at var(--sx, 50%) var(--sy, 50%), rgba(155, 77, 255, 0.16), transparent 70%);
+}
+
+/* Titres : la barre violette « tombe » en place, le titre suit */
+.section-title.is-in::before { animation: bar-drop 0.7s var(--ease-out) both; }
+@keyframes bar-drop {
+    from { transform: skewX(var(--lean)) translateY(-120%) scaleY(2.2); opacity: 0; }
+}
+
+/* Une : le texte s'envole et s'efface quand on fait défiler */
+.hero .feature-body {
+    transform: translate3d(0, calc(var(--scroll, 0) * -0.22px), 0);
+    opacity: calc(1 - var(--scroll, 0) / 800);
+}
+.hero .feature-media img { scale: calc(1 + var(--scroll, 0) / 4000); }
+
+/* Compte à rebours : chiffres qui basculent */
+.countdown span { perspective: 400px; }
+.countdown b { display: inline-block; transform-origin: 50% 100%; }
+
+/* Tour de saison : une moto parcourt la piste jusqu'à la manche en cours */
+.lap-bike {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 0;
+    pointer-events: none;
+}
+/* left plutôt que transform : un translate ferait déborder la piste (barre de défilement) */
+.lap-bike i {
+    position: absolute;
+    top: -9px;
+    left: -9px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(155, 77, 255, 0.45), 0 0 22px 6px var(--sector);
+    transition: left 1.6s var(--ease-in-out) 0.2s;
+    animation: bike-glow 1.2s ease-in-out infinite alternate;
+}
+.lap-track.is-in .lap-bike i { left: calc(var(--w, 0%) - 9px); }
+@keyframes bike-glow { to { box-shadow: 0 0 0 7px rgba(155, 77, 255, 0.2), 0 0 30px 10px var(--sector); } }
+
+/* Pied de page : le mot ondule au survol */
+.footer-word.is-split .sc { transition: transform 0.4s var(--ease-out); }
+.footer-word:hover .sc { animation: wave 0.7s var(--ease-out) calc(var(--ci, 0) * 35ms); }
+@keyframes wave {
+    40% { transform: translateY(-14%) skewX(-10deg); -webkit-text-stroke-color: var(--sector); }
+}
+
+/* Bouton : reflet qui traverse au survol */
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    transform: translateX(-120%);
+    pointer-events: none;
+}
+.btn:hover::after { transform: translateX(120%); transition: transform 0.7s var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+    body::before, .lap-bike i { animation: none; }
+    .hero .feature-body { transform: none; opacity: 1; }
+    .hero .feature-media img { scale: none; }
+    .speedlines, .cursor, .cursor-dot, .wipe { display: none; }
+}
+.year-strip::-webkit-scrollbar { display: none; }

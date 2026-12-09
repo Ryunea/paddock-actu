@@ -2,6 +2,7 @@
 // une seule boucle requestAnimationFrame partagée, rien ne tourne hors écran ou onglet caché,
 // et tout est désactivé si l'utilisateur a demandé moins d'animations.
 import { $$ } from './dom.js';
+import { fx, flip, wipeTransition } from './fx.js';
 
 export const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -129,6 +130,7 @@ export function animate(root) {
     reveal(root);
     countUp(root);
     tilt(root);
+    fx(root);
 }
 
 /* ---------- Boucle de défilement : vitesse, parallaxe, progression de lecture ---------- */
@@ -196,6 +198,7 @@ function loop(now) {
     let active = Math.abs(velocity) > 0.05;
     const skew = Math.max(-8, Math.min(8, velocity * -0.25));
     rootEl.style.setProperty('--skew', skew.toFixed(2) + 'deg');
+    rootEl.style.setProperty('--speed', Math.min(1, Math.max(0, Math.abs(velocity) - 6) / 40).toFixed(3));
     marquees.forEach(m => {
         if (!m.visible || document.hidden) return;
         active = true;
@@ -239,11 +242,7 @@ export function intro() {
 /* ---------- Transitions de page ---------- */
 
 export function transition(update) {
-    if (reducedMotion || !document.startViewTransition) {
-        update();
-        return;
-    }
-    document.startViewTransition(update);
+    wipeTransition(update);
 }
 
 /* ---------- Compte à rebours ---------- */
@@ -258,14 +257,22 @@ export function countdown(container, targetIso, onDone) {
         s: container.querySelector('[data-unit="s"]')
     };
     const pad = n => String(n).padStart(2, '0');
+    // Chaque chiffre qui change bascule comme un panneau de chronométrage
+    const set = (el, value) => {
+        if (!el || el.textContent === value) return;
+        const first = !el.dataset.ready;
+        el.textContent = value;
+        el.dataset.ready = '1';
+        if (!first) flip(el);
+    };
     let timer = 0;
     const tick = () => {
         const left = Math.max(0, target - Date.now());
         const s = Math.floor(left / 1000);
-        if (units.d) units.d.textContent = Math.floor(s / 86400);
-        if (units.h) units.h.textContent = pad(Math.floor(s / 3600) % 24);
-        if (units.m) units.m.textContent = pad(Math.floor(s / 60) % 60);
-        if (units.s) units.s.textContent = pad(s % 60);
+        set(units.d, String(Math.floor(s / 86400)));
+        set(units.h, pad(Math.floor(s / 3600) % 24));
+        set(units.m, pad(Math.floor(s / 60) % 60));
+        set(units.s, pad(s % 60));
         if (!left) { stop(); if (onDone) onDone(); }
     };
     const start = () => { if (!timer) { tick(); timer = setInterval(tick, 1000); } };

@@ -18,6 +18,7 @@ function seasonLap(container, calendar, nextIndex, year) {
     mount(container, html`
         <div class="lap-track" data-reveal>
             <span class="lap-fill" data-w="${Math.min(100, progress)}"></span>
+            <span class="lap-bike" data-w="${Math.min(100, progress)}" aria-hidden="true"><i></i></span>
             ${calendar.map((event, i) => html`
                 <a class="lap-dot is-${eventState(calendar, i, nextIndex)}" href="#calendrier/${year}/${event.shortname}"
                    title="${gpName(event)}, ${shortDate(event.date_start)}" aria-label="${gpName(event)}">

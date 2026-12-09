@@ -140,14 +140,21 @@ def parse_article(path: Path) -> dict:
     if gp and not GP_RE.match(gp):
         raise ArticleError(f"code GP invalide « {gp} » (3 lettres, ex. AUT)")
 
+    date = normalize_date(meta["date"])
+    # Saison du GP : par défaut l'année de publication (pa:season pour un article publié en janvier sur la saison passée)
+    season = meta.get("season", "") or date[:4]
+    if not re.fullmatch(r"\d{4}", season):
+        raise ArticleError(f"saison invalide « {season} » (4 chiffres, ex. 2026)")
+
     words = len(text_of(content).split())
     return {
         "slug": slug,
         "title": meta["title"],
         "excerpt": meta["excerpt"],
-        "date": normalize_date(meta["date"]),
+        "date": date,
         "category": category,
         "gp": gp,
+        "season": season,
         "author": meta["author"],
         "image": check_image(meta["image"]),
         "image_alt": meta.get("image-alt", ""),
@@ -172,7 +179,7 @@ def render_article(a: dict, template: str, shared: dict) -> str:
     }, ensure_ascii=False).replace("</", "<\\/")
     gp_chip = ""
     if a["gp"]:
-        gp_chip = f'<a class="gp-chip" href="../#calendrier/{esc(a["gp"])}">{esc(GP_NAMES.get(a["gp"], "Grand Prix " + a["gp"]))}</a>'
+        gp_chip = f'<a class="gp-chip" href="../#calendrier/{esc(a["season"])}/{esc(a["gp"])}">{esc(GP_NAMES.get(a["gp"], "Grand Prix " + a["gp"]))}</a>'
     values = {k: esc(a[k]) for k in ("slug", "title", "excerpt", "date", "category", "gp", "author", "image", "image_alt", "read_time")}
     values.update(shared)
     values.update({
@@ -198,6 +205,7 @@ def card(a: dict) -> dict:
     entry = {k: a[k] for k in ("slug", "title", "excerpt", "date", "category", "author", "image")}
     if a["gp"]:
         entry["gp"] = a["gp"]
+        entry["season"] = int(a["season"])
     entry["read"] = a["read_time"]
     return entry
 
@@ -265,7 +273,8 @@ def main() -> int:
     gp_counts: dict[str, int] = {}
     for a in articles:
         if a["gp"]:
-            gp_counts[a["gp"]] = gp_counts.get(a["gp"], 0) + 1
+            key = f'{a["season"]}/{a["gp"]}'
+            gp_counts[key] = gp_counts.get(key, 0) + 1
     cards = [card(a) for a in articles]
     outputs[OUT_DIR / "index.json"] = dump({"total": len(cards), "items": cards})
     outputs[OUT_DIR / "latest.json"] = dump({"total": len(cards), "gp": gp_counts, "items": cards[:LATEST_COUNT]})

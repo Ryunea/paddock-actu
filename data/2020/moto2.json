@@ -1,0 +1,804 @@
+{
+ "classification": [
+  {
+   "position": 1,
+   "points": 205,
+   "race_wins": 3,
+   "podiums": 7,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 5,
+    "VAL": 6,
+    "EUR": 4
+   },
+   "rider": {
+    "full_name": "Enea Bastianini",
+    "number": 33,
+    "country": "IT",
+    "uuid": "00db2312-15f2-4333-be5c-4bbff9d17aec"
+   },
+   "team": {
+    "name": "Italtrans Racing Team"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 2,
+   "points": 196,
+   "race_wins": 3,
+   "podiums": 6,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 2,
+    "VAL": 5,
+    "EUR": 6
+   },
+   "rider": {
+    "full_name": "Luca Marini",
+    "number": 10,
+    "country": "IT",
+    "uuid": "5dfc20db-c3c4-4ecd-9c7c-f6cfd042031a"
+   },
+   "team": {
+    "name": "SKY Racing Team VR46"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 3,
+   "points": 196,
+   "race_wins": 3,
+   "podiums": 7,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 3,
+    "VAL": 14,
+    "EUR": null
+   },
+   "rider": {
+    "full_name": "Sam Lowes",
+    "number": 22,
+    "country": "GB",
+    "uuid": "2884c2c2-0c22-4958-9722-55e9ecd2b879"
+   },
+   "team": {
+    "name": "EG 0,0 Marc VDS"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 4,
+   "points": 184,
+   "race_wins": 2,
+   "podiums": 7,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 4,
+    "VAL": 3,
+    "EUR": 1
+   },
+   "rider": {
+    "full_name": "Marco Bezzecchi",
+    "number": 72,
+    "country": "IT",
+    "uuid": "e622ec5b-5ccf-457c-a67f-ec028f0ddf6e"
+   },
+   "team": {
+    "name": "SKY Racing Team VR46"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 5,
+   "points": 160,
+   "race_wins": 2,
+   "podiums": 6,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 6,
+    "VAL": 1,
+    "EUR": 2
+   },
+   "rider": {
+    "full_name": "Jorge Martin",
+    "number": 88,
+    "country": "ES",
+    "uuid": "5b9af34e-da94-4ca2-9c4c-6be0fc8b1bbc"
+   },
+   "team": {
+    "name": "Red Bull KTM Ajo"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 6,
+   "points": 135,
+   "race_wins": 1,
+   "podiums": 4,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 1,
+    "VAL": 7,
+    "EUR": 3
+   },
+   "rider": {
+    "full_name": "Remy Gardner",
+    "number": 87,
+    "country": "AU",
+    "uuid": "4ec18d03-c7a1-4e35-b05f-e2b66c6130f8"
+   },
+   "team": {
+    "name": "Onexox TKKR SAG Team"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 7,
+   "points": 94,
+   "race_wins": 0,
+   "podiums": 1,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 7,
+    "VAL": 11,
+    "EUR": null
+   },
+   "rider": {
+    "full_name": "Joe Roberts",
+    "number": 16,
+    "country": "US",
+    "uuid": "3157c88e-bd94-4851-9fe2-1d7458f65a1e"
+   },
+   "team": {
+    "name": "Tennor American Racing"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 8,
+   "points": 91,
+   "race_wins": 1,
+   "podiums": 2,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 14,
+    "VAL": 12,
+    "EUR": 12
+   },
+   "rider": {
+    "full_name": "Tetsuta Nagashima",
+    "number": 45,
+    "country": "JP",
+    "uuid": "fc935c21-1f24-4d6f-8df5-f6c15740c8b5"
+   },
+   "team": {
+    "name": "Red Bull KTM Ajo"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 9,
+   "points": 81,
+   "race_wins": 0,
+   "podiums": 1,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 12,
+    "VAL": 4,
+    "EUR": 13
+   },
+   "rider": {
+    "full_name": "Marcel Schrotter",
+    "number": 23,
+    "country": "DE",
+    "uuid": "b1c3f7fd-c1a6-4fda-989a-52e7ef6d094d"
+   },
+   "team": {
+    "name": "Liqui Moly Intact GP"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 10,
+   "points": 79,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 10,
+    "VAL": 13,
+    "EUR": 9
+   },
+   "rider": {
+    "full_name": "Xavi Vierge",
+    "number": 97,
+    "country": "ES",
+    "uuid": "ad434c21-2b0a-4911-a887-d425e2108e4a"
+   },
+   "team": {
+    "name": "Petronas Sprinta Racing"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 11,
+   "points": 72,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 16,
+    "VAL": 16,
+    "EUR": 19
+   },
+   "rider": {
+    "full_name": "Thomas Luthi",
+    "number": 12,
+    "country": "CH",
+    "uuid": "481ce334-fd34-488b-b1b9-7ebf6f813122"
+   },
+   "team": {
+    "name": "Liqui Moly Intact GP"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 12,
+   "points": 71,
+   "race_wins": 0,
+   "podiums": 1,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 9,
+    "VAL": 10,
+    "EUR": 5
+   },
+   "rider": {
+    "full_name": "Lorenzo Baldassarri",
+    "number": 7,
+    "country": "IT",
+    "uuid": "99b96762-97c2-4066-922d-d1194c410cdc"
+   },
+   "team": {
+    "name": "Flexbox HP 40"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 13,
+   "points": 71,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 8,
+    "VAL": 15,
+    "TER": 8
+   },
+   "rider": {
+    "full_name": "Augusto Fernandez",
+    "number": 37,
+    "country": "ES",
+    "uuid": "eb7f90b1-9373-4089-b2f5-adbc234a3526"
+   },
+   "team": {
+    "name": "EG 0,0 Marc VDS"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 14,
+   "points": 67,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 15,
+    "VAL": null,
+    "EUR": 11
+   },
+   "rider": {
+    "full_name": "Aron Canet",
+    "number": 44,
+    "country": "ES",
+    "uuid": "12e072c6-c19b-4c35-a9c4-2c7deba15cb0"
+   },
+   "team": {
+    "name": "Pull&Bear Aspar Team Moto2"
+   },
+   "manufacturer": "Speed Up"
+  },
+  {
+   "position": 15,
+   "points": 65,
+   "race_wins": 0,
+   "podiums": 2,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": null,
+    "VAL": null,
+    "EUR": null
+   },
+   "rider": {
+    "full_name": "Fabio Di Giannantonio",
+    "number": 21,
+    "country": "IT",
+    "uuid": "525b1551-f10b-4cfd-9b43-59af6fca654b"
+   },
+   "team": {
+    "name": "BETA Tools Speed Up"
+   },
+   "manufacturer": "Speed Up"
+  },
+  {
+   "position": 16,
+   "points": 63,
+   "race_wins": 0,
+   "podiums": 1,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": null,
+    "VAL": 2,
+    "EUR": 7
+   },
+   "rider": {
+    "full_name": "Hector Garzo",
+    "number": 40,
+    "country": "ES",
+    "uuid": "a9573361-93d6-4e1b-80cc-1023df2e4338"
+   },
+   "team": {
+    "name": "Flexbox HP 40"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 17,
+   "points": 58,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": null,
+    "VAL": null,
+    "EUR": 10
+   },
+   "rider": {
+    "full_name": "Jorge Navarro",
+    "number": 9,
+    "country": "ES",
+    "uuid": "57f4c236-d465-4161-8e22-7426f4da36eb"
+   },
+   "team": {
+    "name": "BETA Tools Speed Up"
+   },
+   "manufacturer": "Speed Up"
+  },
+  {
+   "position": 18,
+   "points": 44,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "TER": 7,
+    "ARA": 4,
+    "FRA": null
+   },
+   "rider": {
+    "full_name": "Jake Dixon",
+    "number": 96,
+    "country": "GB",
+    "uuid": "35214310-1714-4584-b82a-c56a15bab2ca"
+   },
+   "team": {
+    "name": "Petronas Sprinta Racing"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 19,
+   "points": 37,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 11,
+    "VAL": null,
+    "EUR": 16
+   },
+   "rider": {
+    "full_name": "Marcos Ramirez",
+    "number": 42,
+    "country": "ES",
+    "uuid": "711cd7a3-7e13-413b-8de2-08d5bf4070f4"
+   },
+   "team": {
+    "name": "Tennor American Racing"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 20,
+   "points": 32,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": null,
+    "VAL": 9,
+    "EUR": 8
+   },
+   "rider": {
+    "full_name": "Nicolo Bulega",
+    "number": 11,
+    "country": "IT",
+    "uuid": "eec1a409-dafe-41b8-957a-200f75f57ed5"
+   },
+   "team": {
+    "name": "Federal Oil Gresini Moto2"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 21,
+   "points": 21,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 21,
+    "VAL": 19,
+    "EUR": null
+   },
+   "rider": {
+    "full_name": "Hafizh Syahrin",
+    "number": 55,
+    "country": "MY",
+    "uuid": "1f677ff2-f0a5-445a-8d69-145ccb672f3d"
+   },
+   "team": {
+    "name": "Pull&Bear Aspar Team Moto2"
+   },
+   "manufacturer": "Speed Up"
+  },
+  {
+   "position": 22,
+   "points": 21,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 19,
+    "VAL": null,
+    "EUR": 15
+   },
+   "rider": {
+    "full_name": "Stefano Manzi",
+    "number": 62,
+    "country": "IT",
+    "uuid": "2944a618-4103-4790-a3be-240157a865c2"
+   },
+   "team": {
+    "name": "MV Agusta Forward Racing"
+   },
+   "manufacturer": "MV Agusta"
+  },
+  {
+   "position": 23,
+   "points": 18,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 13,
+    "VAL": 8,
+    "EUR": 14
+   },
+   "rider": {
+    "full_name": "Bo Bendsneyder",
+    "number": 64,
+    "country": "NL",
+    "uuid": "8af1df19-9d0b-47f4-b71b-870700b11c02"
+   },
+   "team": {
+    "name": "NTS RW Racing GP"
+   },
+   "manufacturer": "NTS"
+  },
+  {
+   "position": 24,
+   "points": 15,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": null,
+    "VAL": 17,
+    "EUR": null
+   },
+   "rider": {
+    "full_name": "Simone Corsi",
+    "number": 24,
+    "country": "IT",
+    "uuid": "2180835c-58ac-41d6-82e9-66cb4621187b"
+   },
+   "team": {
+    "name": "MV Agusta Forward Racing"
+   },
+   "manufacturer": "MV Agusta"
+  },
+  {
+   "position": 25,
+   "points": 10,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 18,
+    "VAL": 18,
+    "EUR": null
+   },
+   "rider": {
+    "full_name": "Somkiat Chantra",
+    "number": 35,
+    "country": "TH",
+    "uuid": "fa8ac04c-8fa2-4c43-9aa5-cc79b1f35fb9"
+   },
+   "team": {
+    "name": "IDEMITSU Honda Team Asia"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 26,
+   "points": 5,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": null,
+    "VAL": null,
+    "EUR": 17
+   },
+   "rider": {
+    "full_name": "Edgar Pons",
+    "number": 57,
+    "country": "ES",
+    "uuid": "ffbbd75c-0a30-4b58-bd43-eb7fbad3f56f"
+   },
+   "team": {
+    "name": "Federal Oil Gresini Moto2"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 27,
+   "points": 5,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 17,
+    "VAL": null,
+    "EUR": 20
+   },
+   "rider": {
+    "full_name": "Lorenzo Dalla Porta",
+    "number": 19,
+    "country": "IT",
+    "uuid": "bc351664-358c-445b-b6a4-579cf052eb04"
+   },
+   "team": {
+    "name": "Italtrans Racing Team"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 28,
+   "points": 4,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": 20,
+    "STY": null,
+    "AUT": 12
+   },
+   "rider": {
+    "full_name": "Dominique Aegerter",
+    "number": 77,
+    "country": "CH",
+    "uuid": "0f1c35ef-7070-47e6-8a3a-f95babd3e26d"
+   },
+   "team": {
+    "name": "NTS RW Racing GP"
+   },
+   "manufacturer": "NTS"
+  },
+  {
+   "position": 29,
+   "points": 0,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "EMI": 16
+   },
+   "rider": {
+    "full_name": "Mattia Pasini",
+    "number": 54,
+    "country": "IT",
+    "uuid": "038b4557-1de1-4dac-84cd-76b2911f0761"
+   },
+   "team": {
+    "name": "Red Bull KTM Ajo"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 30,
+   "points": 0,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": null,
+    "VAL": null,
+    "EUR": 18
+   },
+   "rider": {
+    "full_name": "Andi Farid Izdihar",
+    "number": 27,
+    "country": "ID",
+    "uuid": "cd3f3b56-7e31-49bf-b640-09592588d05d"
+   },
+   "team": {
+    "name": "IDEMITSU Honda Team Asia"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 31,
+   "points": 0,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "POR": null,
+    "VAL": 20,
+    "EUR": 21
+   },
+   "rider": {
+    "full_name": "Kasma Daniel",
+    "number": 99,
+    "country": "MY",
+    "uuid": "308a1ebd-28f4-47f9-850d-fca6bb784e22"
+   },
+   "team": {
+    "name": "Onexox TKKR SAG Team"
+   },
+   "manufacturer": "Kalex"
+  },
+  {
+   "position": 32,
+   "points": 0,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 21,
+    "EUR": 22,
+    "TER": 23
+   },
+   "rider": {
+    "full_name": "Piotr Biesiekirski",
+    "number": 74,
+    "country": "PL",
+    "uuid": "16e14cea-176a-40cf-8c76-b5cd390d19ef"
+   },
+   "team": {
+    "name": "NTS RW Racing GP"
+   },
+   "manufacturer": "NTS"
+  },
+  {
+   "position": 33,
+   "points": 0,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "RSM": null,
+    "SPA": 21,
+    "QAT": 23
+   },
+   "rider": {
+    "full_name": "Jesko Raffin",
+    "number": 2,
+    "country": "CH",
+    "uuid": "56853eb8-7294-41f4-989b-efd79a84d800"
+   },
+   "team": {
+    "name": "NTS RW Racing GP"
+   },
+   "manufacturer": "NTS"
+  },
+  {
+   "position": 34,
+   "points": 0,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "TER": 22,
+    "ARA": 24
+   },
+   "rider": {
+    "full_name": "Xavi Cardelus",
+    "number": 18,
+    "country": "AD",
+    "uuid": "e023214d-f3f8-438b-9987-03818d38403c"
+   },
+   "team": {
+    "name": "Pull&Bear Aspar Team Moto2"
+   },
+   "manufacturer": "Speed Up"
+  },
+  {
+   "position": 35,
+   "points": 0,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "STY": 22
+   },
+   "rider": {
+    "full_name": "Alejandro Medina",
+    "number": 5,
+    "country": "ES",
+    "uuid": "ef40dc99-1431-499d-aa57-abc471def19d"
+   },
+   "team": {
+    "name": "Pull&Bear Aspar Team Moto2"
+   },
+   "manufacturer": "Speed Up"
+  }
+ ]
+}

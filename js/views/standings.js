@@ -5,8 +5,11 @@ import { flag, formatDate, GP_NAMES, manufacturerColor, plural } from '../lib/fo
 import { animate } from '../lib/motion.js';
 import { seasonState, riderPhoto } from '../lib/season.js';
 import { moveIndicator } from './segmented.js';
+import { yearStrip } from './years.js';
 
-let current = null;
+let current = null; // "motogp/2026"
+let currentCat = 'motogp';
+let currentYear = null;
 let bound = false;
 let renderToken = 0;
 
@@ -46,7 +49,14 @@ function renderStats(container, classification, season) {
     const leader = classification[0] ? classification[0].points ?? 0 : 0;
     const second = classification[1] ? classification[1].points ?? 0 : 0;
     const tiles = [{ label: 'Écart entre P1 et P2', value: leader - second, unit: 'pts' }];
-    if (season) {
+    const champion = classification[0];
+    if (season && !season.remaining && champion) {
+        tiles.push(
+            { label: 'Victoires du champion', value: champion.race_wins ?? 0, unit: 'en course' },
+            { label: 'Podiums du champion', value: champion.podiums ?? 0, unit: 'sur ' + season.total },
+            { label: 'Manches disputées', value: season.total, unit: 'Grands Prix' }
+        );
+    } else if (season) {
         const contenders = classification.filter(r => (r.points ?? 0) + season.pointsLeft >= leader).length;
         tiles.push(
             { label: 'Manches restantes', value: season.remaining, unit: 'sur ' + season.total },
@@ -93,9 +103,8 @@ function renderTable(tbody, classification, riders) {
     }));
 }
 
-async function show(category) {
+async function show(category, wantedYear) {
     if (!data.CATEGORIES.includes(category)) category = 'motogp';
-    current = category;
     const token = ++renderToken;
     const tabs = $('#standings-tabs');
     $$('.seg-btn', tabs).forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.cat === category)));
@@ -104,21 +113,27 @@ async function show(category) {
     const panel = $('#standings-panel');
     panel.classList.add('is-loading');
     try {
-        const [classification, riders, calendar, meta] = await Promise.all([
-            data.standings(category), data.riders(), data.calendar().catch(() => []), data.meta()
+        const { year, entry, years } = await data.pickSeason('standings', wantedYear, category);
+        current = `${category}/${year}`;
+        currentCat = category;
+        currentYear = year;
+        const [classification, riders, calendar] = await Promise.all([
+            data.standings(category, year), data.riders(), data.calendar(year).catch(() => [])
         ]);
         if (token !== renderToken) return; // un autre onglet a été choisi entre-temps
         if (!classification.length) throw new Error('classement vide');
+        yearStrip($('#standings-years'), years, year, y => `#classements/${category}/${y}`);
+        const season = seasonState(calendar, entry, category);
         renderPodium($('#podium'), classification, riders);
-        renderStats($('#standings-stats'), classification, seasonState(calendar, meta, category));
+        renderStats($('#standings-stats'), classification, season);
         renderTable($('#standings-body'), classification, riders);
         applyVars(panel);
         animate(panel);
-        const season = seasonState(calendar, meta, 'motogp');
-        const parts = [];
-        if (season) parts.push(`Après ${plural(season.done, 'manche')} sur ${season.total}`);
-        if (meta.updated_at) parts.push('données du ' + formatDate(meta.updated_at));
-        $('#standings-context').textContent = parts.join(', ');
+        let context = `Saison ${year}`;
+        if (season && !season.remaining) context += `, terminée après ${plural(season.total, 'manche')}`;
+        else if (season) context += `, après ${plural(season.done, 'manche')} sur ${season.total}`;
+        if (season && season.remaining && entry.updated_at) context += `, données du ${formatDate(entry.updated_at)}`;
+        $('#standings-context').textContent = context;
     } catch (e) {
         if (token !== renderToken) return;
         current = null; // la prochaine visite de la page réessaiera
@@ -135,9 +150,10 @@ export function enter(param) {
         bound = true;
         $('#standings-tabs').addEventListener('click', event => {
             const tab = event.target.closest('.seg-btn');
-            if (!tab || tab.dataset.cat === current) return;
-            history.replaceState(null, '', '#classements/' + tab.dataset.cat);
-            show(tab.dataset.cat);
+            if (!tab || tab.dataset.cat === currentCat) return;
+            const year = currentYear || '';
+            history.replaceState(null, '', `#classements/${tab.dataset.cat}${year ? '/' + year : ''}`);
+            show(tab.dataset.cat, year);
         });
         // Flèches gauche/droite entre les onglets (motif ARIA tablist)
         $('#standings-tabs').addEventListener('keydown', event => {
@@ -149,7 +165,14 @@ export function enter(param) {
             next.click();
         });
     }
-    const wanted = (param || current || 'motogp').toLowerCase();
-    if (wanted !== current) show(wanted);
-    else moveIndicator($('#standings-tabs'));
+    // "#classements" (reprend la vue courante), "#classements/moto2" ou "#classements/moto2/2019"
+    let [cat, year] = (param || '').toLowerCase().split('/');
+    if (/^\d{4}$/.test(cat)) [cat, year] = [currentCat, cat];
+    const category = cat || currentCat;
+    const wantedYear = year ? Number(year) : cat ? null : currentYear;
+    if (wantedYear && current === `${category}/${wantedYear}`) {
+        moveIndicator($('#standings-tabs'));
+        return;
+    }
+    show(category, wantedYear);
 }

@@ -141,6 +141,7 @@
                         <h1 class="section-title section-title-xl" data-split>Classements</h1>
                         <p class="muted" id="standings-context"></p>
                     </div>
+                    <nav class="year-strip" id="standings-years" aria-label="Saison" hidden></nav>
                     <div class="segmented" id="standings-tabs" role="tablist" aria-label="Catégorie">
                         <button type="button" class="seg-btn" role="tab" data-cat="motogp" aria-selected="true" aria-controls="standings-panel">MotoGP</button>
                         <button type="button" class="seg-btn" role="tab" data-cat="moto2" aria-selected="false" aria-controls="standings-panel">Moto2</button>
@@ -179,14 +180,15 @@
                 <div class="wrap">
                     <div id="calendar-list-view">
                         <div class="section-head">
-                            <h1 class="section-title section-title-xl" data-split>Calendrier <span id="calendar-year"></span></h1>
+                            <h1 class="section-title section-title-xl" id="calendar-title" data-split>Calendrier</h1>
                         </div>
+                        <nav class="year-strip" id="calendar-years" aria-label="Saison" hidden></nav>
                         <div class="season-lap" id="season-lap"></div>
                         <div class="stat-row" id="calendar-stats"></div>
                         <ol id="calendar" class="calendar"></ol>
                     </div>
                     <div id="calendar-detail-view" hidden>
-                        <a href="#calendrier" class="back-link">Calendrier</a>
+                        <a href="#calendrier" class="back-link" id="calendar-back">Calendrier</a>
                         <div id="gp-detail"></div>
                     </div>
                 </div>

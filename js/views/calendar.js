@@ -1,23 +1,25 @@
-// Calendrier : tour de saison, liste des Grands Prix et fiche détaillée (#calendrier/AUT).
+// Calendrier : tour de saison, liste des Grands Prix et fiche détaillée.
+// #calendrier (saison en cours), #calendrier/2019, #calendrier/AUT, #calendrier/2019/AUT
 import { $, html, mount, safeUrl, applyVars } from '../lib/dom.js';
 import * as data from '../lib/data.js';
 import {
     flag, gpName, gpShort, dateRange, localDay, monthName, countryName, formatKm, plural, shortDate
 } from '../lib/format.js';
-import { animate } from '../lib/motion.js';
+import { animate, retitle } from '../lib/motion.js';
 import { nextEventIndex, eventState, STATE_LABELS, countdownLabel } from '../lib/season.js';
 import { cards } from './cards.js';
+import { yearStrip } from './years.js';
 
-let listRendered = false;
+let listYear = null;
 
-function seasonLap(container, calendar, nextIndex) {
+function seasonLap(container, calendar, nextIndex, year) {
     const done = nextIndex === -1 ? calendar.length : nextIndex;
     const progress = calendar.length > 1 ? Math.round(Math.max(0, done - 0.5) / (calendar.length - 1) * 100) : 100;
     mount(container, html`
         <div class="lap-track" data-reveal>
             <span class="lap-fill" data-w="${Math.min(100, progress)}"></span>
             ${calendar.map((event, i) => html`
-                <a class="lap-dot is-${eventState(calendar, i, nextIndex)}" href="#calendrier/${event.shortname}"
+                <a class="lap-dot is-${eventState(calendar, i, nextIndex)}" href="#calendrier/${year}/${event.shortname}"
                    title="${gpName(event)}, ${shortDate(event.date_start)}" aria-label="${gpName(event)}">
                     <span>${event.shortname}</span>
                 </a>`)}
@@ -37,7 +39,7 @@ function stats(container, calendar, nextIndex) {
         <div class="stat" data-reveal><span class="stat-label">${t.label}</span><span class="stat-value">${t.value}</span></div>`));
 }
 
-function list(container, calendar, nextIndex, gpCounts) {
+function list(container, calendar, nextIndex, gpCounts, year) {
     let month = '';
     const items = [];
     calendar.forEach((event, i) => {
@@ -47,10 +49,10 @@ function list(container, calendar, nextIndex, gpCounts) {
             items.push(html`<li class="cal-month">${m}</li>`);
         }
         const state = eventState(calendar, i, nextIndex);
-        const count = gpCounts[event.shortname] || 0;
+        const count = gpCounts[`${year}/${event.shortname}`] || 0;
         items.push(html`
             <li class="cal-item is-${state}" data-reveal>
-                <a class="cal-link" href="#calendrier/${event.shortname}">
+                <a class="cal-link" href="#calendrier/${year}/${event.shortname}">
                     <span class="cal-round">${event.round}</span>
                     <span class="cal-dates">${dateRange(event.date_start, event.date_end, 'short')}</span>
                     <span class="cal-name">
@@ -65,22 +67,23 @@ function list(container, calendar, nextIndex, gpCounts) {
     mount(container, items);
 }
 
-async function renderList() {
-    const [calendar, latest, meta] = await Promise.all([
-        data.calendar(), data.latestArticles().catch(() => ({ gp: {} })), data.meta()
+async function renderList(year, years) {
+    const [calendar, latest] = await Promise.all([
+        data.calendar(year), data.latestArticles().catch(() => ({ gp: {} }))
     ]);
     if (!calendar.length) throw new Error('calendrier vide');
     const nextIndex = nextEventIndex(calendar);
-    if (meta.season_year) $('#calendar-year').textContent = meta.season_year;
-    seasonLap($('#season-lap'), calendar, nextIndex);
+    retitle($('#calendar-title'), `Calendrier ${year}`);
+    yearStrip($('#calendar-years'), years, year, y => `#calendrier/${y}`);
+    seasonLap($('#season-lap'), calendar, nextIndex, year);
     stats($('#calendar-stats'), calendar, nextIndex);
-    list($('#calendar'), calendar, nextIndex, latest.gp);
+    list($('#calendar'), calendar, nextIndex, latest.gp, year);
     const view = $('#calendar-list-view');
     applyVars(view);
     animate(view);
 }
 
-async function renderDetail(container, calendar, index) {
+async function renderDetail(container, calendar, index, year) {
     const event = calendar[index];
     const nextIndex = nextEventIndex(calendar);
     const state = eventState(calendar, index, nextIndex);
@@ -117,15 +120,15 @@ async function renderDetail(container, calendar, index) {
         <h2 class="section-title">Articles du Grand Prix</h2>
         <div class="card-grid gp-articles"><div class="card card-skeleton" aria-hidden="true"></div></div>
         <nav class="gp-nav" aria-label="Grand Prix précédent et suivant">
-            ${prev ? html`<a class="gp-prev" href="#calendrier/${prev.shortname}"><small>Précédent</small>${gpName(prev)}</a>` : html`<span></span>`}
-            ${next ? html`<a class="gp-next" href="#calendrier/${next.shortname}"><small>Suivant</small>${gpName(next)}</a>` : html`<span></span>`}
+            ${prev ? html`<a class="gp-prev" href="#calendrier/${year}/${prev.shortname}"><small>Précédent</small>${gpName(prev)}</a>` : html`<span></span>`}
+            ${next ? html`<a class="gp-next" href="#calendrier/${year}/${next.shortname}"><small>Suivant</small>${gpName(next)}</a>` : html`<span></span>`}
         </nav>`);
     animate(container);
     document.title = gpName(event) + ' - PaddockActu';
 
     const grid = container.querySelector('.gp-articles');
     try {
-        const articles = (await data.allArticles()).filter(a => a.gp === event.shortname);
+        const articles = (await data.allArticles()).filter(a => a.gp === event.shortname && Number(a.season) === year);
         if (!container.contains(grid)) return; // la fiche a changé entre-temps
         if (articles.length) {
             mount(grid, cards(articles));
@@ -141,25 +144,32 @@ async function renderDetail(container, calendar, index) {
 export async function enter(param) {
     const listView = $('#calendar-list-view');
     const detailView = $('#calendar-detail-view');
+    // "2019/AUT", "2019", "AUT" ou rien
+    const parts = (param || '').toUpperCase().split('/').filter(Boolean);
+    const wantedYear = /^\d{4}$/.test(parts[0] || '') ? Number(parts.shift()) : null;
+    const code = parts[0] || '';
     try {
-        if (param) {
-            const calendar = await data.calendar();
-            const index = calendar.findIndex(ev => ev.shortname === param.toUpperCase());
+        const { year, years } = await data.pickSeason('calendar', wantedYear);
+        if (code) {
+            const calendar = await data.calendar(year);
+            const index = calendar.findIndex(ev => ev.shortname === code);
             if (index !== -1) {
                 listView.hidden = true;
                 detailView.hidden = false;
-                await renderDetail($('#gp-detail'), calendar, index);
+                $('#calendar-back').href = `#calendrier/${year}`;
+                $('#calendar-back').textContent = `Calendrier ${year}`;
+                await renderDetail($('#gp-detail'), calendar, index, year);
                 return;
             }
         }
         listView.hidden = false;
         detailView.hidden = true;
-        if (!listRendered) {
-            listRendered = true;
-            await renderList();
+        if (listYear !== year) {
+            listYear = year;
+            await renderList(year, years);
         }
     } catch (e) {
-        listRendered = false;
+        listYear = null;
         listView.hidden = false;
         detailView.hidden = true;
         mount($('#calendar'), html`<li class="empty">Le calendrier n'a pas pu être chargé. Rechargez la page pour réessayer.</li>`);

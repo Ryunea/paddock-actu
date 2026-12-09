@@ -1,0 +1,763 @@
+{
+ "classification": [
+  {
+   "position": 1,
+   "points": 260,
+   "race_wins": 6,
+   "podiums": 9,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 9,
+    "MAL": 7,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Danny Kent",
+    "number": 52,
+    "country": "GB",
+    "uuid": "b02b10d9-8a0a-4db9-8048-11104b0d0d8d"
+   },
+   "team": {
+    "name": "Leopard Racing"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 2,
+   "points": 254,
+   "race_wins": 6,
+   "podiums": 9,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 1,
+    "MAL": 1,
+    "AUS": 1
+   },
+   "rider": {
+    "full_name": "Miguel Oliveira",
+    "number": 44,
+    "country": "PT",
+    "uuid": "50b4fb1f-1785-4a9a-a65c-97d0de9daa22"
+   },
+   "team": {
+    "name": "Red Bull KTM Ajo"
+   },
+   "manufacturer": "KTM"
+  },
+  {
+   "position": 3,
+   "points": 207,
+   "race_wins": 1,
+   "podiums": 6,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 5,
+    "MAL": 8,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Enea Bastianini",
+    "number": 33,
+    "country": "IT",
+    "uuid": "00db2312-15f2-4333-be5c-4bbff9d17aec"
+   },
+   "team": {
+    "name": "Gresini Racing Team Moto3"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 4,
+   "points": 176,
+   "race_wins": 1,
+   "podiums": 3,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": 5,
+    "AUS": 6
+   },
+   "rider": {
+    "full_name": "Romano Fenati",
+    "number": 5,
+    "country": "IT",
+    "uuid": "ce6cf241-b716-4681-9968-9ec3ccfe2fb5"
+   },
+   "team": {
+    "name": "SKY Racing Team VR46"
+   },
+   "manufacturer": "KTM"
+  },
+  {
+   "position": 5,
+   "points": 174,
+   "race_wins": 2,
+   "podiums": 4,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": 4,
+    "AUS": 17
+   },
+   "rider": {
+    "full_name": "Niccolò Antonelli",
+    "number": 23,
+    "country": "IT",
+    "uuid": "f8c02183-14b5-4b7e-9976-40e913162238"
+   },
+   "team": {
+    "name": "Ongetta-Rivacold"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 6,
+   "points": 159,
+   "race_wins": 0,
+   "podiums": 4,
+   "sprint_wins": 0,
+   "position_change": 1,
+   "last_positions": {
+    "VAL": 4,
+    "MAL": 2,
+    "AUS": 3
+   },
+   "rider": {
+    "full_name": "Brad Binder",
+    "number": 41,
+    "country": "ZA",
+    "uuid": "ade5ef32-01ea-487c-95ca-491544a668ed"
+   },
+   "team": {
+    "name": "Red Bull KTM Ajo"
+   },
+   "manufacturer": "KTM"
+  },
+  {
+   "position": 7,
+   "points": 157,
+   "race_wins": 0,
+   "podiums": 4,
+   "sprint_wins": 0,
+   "position_change": 1,
+   "last_positions": {
+    "VAL": 2,
+    "MAL": 3,
+    "AUS": 4
+   },
+   "rider": {
+    "full_name": "Jorge Navarro",
+    "number": 9,
+    "country": "ES",
+    "uuid": "57f4c236-d465-4161-8e22-7426f4da36eb"
+   },
+   "team": {
+    "name": "Estrella Galicia 0,0"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 8,
+   "points": 155,
+   "race_wins": 0,
+   "podiums": 5,
+   "sprint_wins": 0,
+   "position_change": -2,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": 2
+   },
+   "rider": {
+    "full_name": "Efren Vazquez",
+    "number": 7,
+    "country": "ES",
+    "uuid": "ed4194d6-f0bc-45ea-b3d4-18799d95bda6"
+   },
+   "team": {
+    "name": "Leopard Racing"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 9,
+   "points": 115,
+   "race_wins": 0,
+   "podiums": 1,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 6,
+    "MAL": 14,
+    "AUS": 8
+   },
+   "rider": {
+    "full_name": "Isaac Viñales",
+    "number": 32,
+    "country": "ES",
+    "uuid": "388a11b1-4121-4ee3-b67b-81ed4b2a37e1"
+   },
+   "team": {
+    "name": "RBA Racing Team"
+   },
+   "manufacturer": "KTM"
+  },
+  {
+   "position": 10,
+   "points": 92,
+   "race_wins": 0,
+   "podiums": 2,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Fabio Quartararo",
+    "number": 20,
+    "country": "FR",
+    "uuid": "bf95d959-6a60-44f1-84b5-ded861e62578"
+   },
+   "team": {
+    "name": "Estrella Galicia 0,0"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 11,
+   "points": 92,
+   "race_wins": 0,
+   "podiums": 1,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 7,
+    "MAL": 10,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "John Mcphee",
+    "number": 17,
+    "country": "GB",
+    "uuid": "0576824c-420a-4d45-b07f-bd62e6c06203"
+   },
+   "team": {
+    "name": "SAXOPRINT RTG"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 12,
+   "points": 89,
+   "race_wins": 0,
+   "podiums": 2,
+   "sprint_wins": 0,
+   "position_change": 1,
+   "last_positions": {
+    "VAL": 3,
+    "MAL": 6,
+    "AUS": 5
+   },
+   "rider": {
+    "full_name": "Jakub Kornfeil",
+    "number": 84,
+    "country": "CZ",
+    "uuid": "160b83e0-d446-49c5-8c52-41759ac673e6"
+   },
+   "team": {
+    "name": "Drive M7 SIC"
+   },
+   "manufacturer": "KTM"
+  },
+  {
+   "position": 13,
+   "points": 78,
+   "race_wins": 1,
+   "podiums": 1,
+   "sprint_wins": 0,
+   "position_change": -1,
+   "last_positions": {
+    "VAL": 15,
+    "MAL": 9,
+    "AUS": 9
+   },
+   "rider": {
+    "full_name": "Alexis Masbou",
+    "number": 10,
+    "country": "FR",
+    "uuid": "56307be9-ecab-4eec-894d-a04cee6460d7"
+   },
+   "team": {
+    "name": "SAXOPRINT RTG"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 14,
+   "points": 76,
+   "race_wins": 0,
+   "podiums": 1,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 13,
+    "MAL": 17,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Francesco Bagnaia",
+    "number": 21,
+    "country": "IT",
+    "uuid": "66b78301-5826-4986-b11e-fa68a7bd77a7"
+   },
+   "team": {
+    "name": "MAPFRE Team MAHINDRA"
+   },
+   "manufacturer": "Mahindra"
+  },
+  {
+   "position": 15,
+   "points": 73,
+   "race_wins": 0,
+   "podiums": 1,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 10,
+    "MAL": 15,
+    "AUS": 7
+   },
+   "rider": {
+    "full_name": "Philipp Oettl",
+    "number": 65,
+    "country": "DE",
+    "uuid": "2828c8e3-9f1c-4d52-8e4f-0c5abb603d81"
+   },
+   "team": {
+    "name": "Schedl GP Racing"
+   },
+   "manufacturer": "KTM"
+  },
+  {
+   "position": 16,
+   "points": 56,
+   "race_wins": 1,
+   "podiums": 1,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 20,
+    "MAL": 19,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Livio Loi",
+    "number": 11,
+    "country": "BE",
+    "uuid": "fdf176a0-6678-4de5-b7fa-862566a2ce4a"
+   },
+   "team": {
+    "name": "RW Racing GP"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 17,
+   "points": 45,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 1,
+   "last_positions": {
+    "VAL": 14,
+    "MAL": 12,
+    "AUS": 15
+   },
+   "rider": {
+    "full_name": "Jorge Martin",
+    "number": 88,
+    "country": "ES",
+    "uuid": "5b9af34e-da94-4ca2-9c4c-6be0fc8b1bbc"
+   },
+   "team": {
+    "name": "MAPFRE Team MAHINDRA"
+   },
+   "manufacturer": "Mahindra"
+  },
+  {
+   "position": 18,
+   "points": 43,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": -1,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": 14
+   },
+   "rider": {
+    "full_name": "Karel Hanika",
+    "number": 98,
+    "country": "CZ",
+    "uuid": "3817a1ef-77de-4286-a97c-56cdaad8ed77"
+   },
+   "team": {
+    "name": "Red Bull KTM Ajo"
+   },
+   "manufacturer": "KTM"
+  },
+  {
+   "position": 19,
+   "points": 35,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 1,
+   "last_positions": {
+    "VAL": 11,
+    "MAL": 24,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Andrea Migno",
+    "number": 16,
+    "country": "IT",
+    "uuid": "bda9a7f7-c0b5-46fa-ace0-221d9633b8f1"
+   },
+   "team": {
+    "name": "SKY Racing Team VR46"
+   },
+   "manufacturer": "KTM"
+  },
+  {
+   "position": 20,
+   "points": 33,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": -1,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Andrea Locatelli",
+    "number": 55,
+    "country": "IT",
+    "uuid": "d2ee6c90-7dd0-493f-aa89-ad25163f5519"
+   },
+   "team": {
+    "name": "Gresini Racing Team Moto3"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 21,
+   "points": 29,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 1,
+   "last_positions": {
+    "VAL": 8,
+    "MAL": null,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Hiroki Ono",
+    "number": 76,
+    "country": "JP",
+    "uuid": "73a1aa98-9262-41cc-9676-b72798e6942e"
+   },
+   "team": {
+    "name": "Leopard Racing"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 22,
+   "points": 21,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": -1,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Niklas Ajo",
+    "number": 31,
+    "country": "FI",
+    "uuid": "fa251430-af70-4288-8035-adeb60b8a19d"
+   },
+   "team": {
+    "name": "RBA Racing Team"
+   },
+   "manufacturer": "KTM"
+  },
+  {
+   "position": 23,
+   "points": 19,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 17,
+    "MAL": null,
+    "AUS": 12
+   },
+   "rider": {
+    "full_name": "Zulfahmi Khairuddin",
+    "number": 63,
+    "country": "MY",
+    "uuid": "3754aa52-9801-4788-bbec-89c045d364b3"
+   },
+   "team": {
+    "name": "Drive M7 SIC"
+   },
+   "manufacturer": "KTM"
+  },
+  {
+   "position": 24,
+   "points": 15,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": 20,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Juanfran Guevara",
+    "number": 58,
+    "country": "ES",
+    "uuid": "d87c237e-5cca-428c-a38c-03bdbeea858f"
+   },
+   "team": {
+    "name": "MAPFRE Team MAHINDRA"
+   },
+   "manufacturer": "Mahindra"
+  },
+  {
+   "position": 25,
+   "points": 13,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 22,
+    "MAL": 16,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Lorenzo Dalla Porta",
+    "number": 48,
+    "country": "IT",
+    "uuid": "bc351664-358c-445b-b6a4-579cf052eb04"
+   },
+   "team": {
+    "name": "Husqvarna Factory Laglisse"
+   },
+   "manufacturer": "Husqvarna"
+  },
+  {
+   "position": 26,
+   "points": 12,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 16,
+    "MAL": 11,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Jules Danilo",
+    "number": 95,
+    "country": "FR",
+    "uuid": "0a0f8687-a094-424c-b590-91be789a770b"
+   },
+   "team": {
+    "name": "Ongetta-Rivacold"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 27,
+   "points": 10,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 19,
+    "MAL": 13,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Stefano Manzi",
+    "number": 29,
+    "country": "IT",
+    "uuid": "2944a618-4103-4790-a3be-240157a865c2"
+   },
+   "team": {
+    "name": "San Carlo Team Italia"
+   },
+   "manufacturer": "Mahindra"
+  },
+  {
+   "position": 28,
+   "points": 9,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": 21,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Tatsuki Suzuki",
+    "number": 24,
+    "country": "JP",
+    "uuid": "9555e9c3-71c9-4002-829a-47cc6a417f1e"
+   },
+   "team": {
+    "name": "CIP"
+   },
+   "manufacturer": "Mahindra"
+  },
+  {
+   "position": 29,
+   "points": 9,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 21,
+    "MAL": 18,
+    "AUS": 11
+   },
+   "rider": {
+    "full_name": "Maria Herrera",
+    "number": 6,
+    "country": "ES",
+    "uuid": "149825eb-732a-4190-8ba7-b146f81105cd"
+   },
+   "team": {
+    "name": "Husqvarna Factory Laglisse"
+   },
+   "manufacturer": "Husqvarna"
+  },
+  {
+   "position": 30,
+   "points": 6,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": 22,
+    "AUS": 10
+   },
+   "rider": {
+    "full_name": "Remy Gardner",
+    "number": 2,
+    "country": "AU",
+    "uuid": "4ec18d03-c7a1-4e35-b05f-e2b66c6130f8"
+   },
+   "team": {
+    "name": "CIP"
+   },
+   "manufacturer": "Mahindra"
+  },
+  {
+   "position": 31,
+   "points": 4,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 12,
+    "MAL": null,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Nicolo Bulega",
+    "number": 8,
+    "country": "IT",
+    "uuid": "eec1a409-dafe-41b8-957a-200f75f57ed5"
+   },
+   "team": {
+    "name": "SKY Racing Team VR46"
+   },
+   "manufacturer": "KTM"
+  },
+  {
+   "position": 32,
+   "points": 3,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": -1,
+   "last_positions": {
+    "VAL": 25,
+    "MAL": null,
+    "AUS": 13
+   },
+   "rider": {
+    "full_name": "Manuel Pagliani",
+    "number": 96,
+    "country": "IT",
+    "uuid": "d656675a-2739-4427-ac38-75ae1b732372"
+   },
+   "team": {
+    "name": "San Carlo Team Italia"
+   },
+   "manufacturer": "Mahindra"
+  },
+  {
+   "position": 33,
+   "points": 1,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": -1,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Matteo Ferrari",
+    "number": 12,
+    "country": "IT",
+    "uuid": "68c041fe-d813-48ae-9876-b451d89924ec"
+   },
+   "team": {
+    "name": "San Carlo Team Italia"
+   },
+   "manufacturer": "Mahindra"
+  }
+ ]
+}

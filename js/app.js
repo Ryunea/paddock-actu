@@ -15,13 +15,15 @@ const ROUTES = {
     'calendrier': () => import('./views/calendar.js')
 };
 
-/** "#calendrier/AUT" -> { route: 'calendrier', param: 'AUT' } ; null pour une ancre interne (#contenu) */
+/** "#calendrier/2026/AUT" -> { route: 'calendrier', param: '2026/AUT' } ; null pour une ancre interne (#contenu) */
 function parseHash() {
     let hash = location.hash.replace(/^#\/?/, '');
     try { hash = decodeURIComponent(hash); } catch (e) { hash = ''; }
-    const [name, param = ''] = hash.split('/');
+    const [name, ...rest] = hash.split('/');
+    const param = rest.join('/');
     if (!name) return { route: 'accueil', param: '' };
-    if (ROUTES[name]) return { route: name, param: /^[a-z0-9-]{1,32}$/i.test(param) ? param : '' };
+    // Paramètres : "motogp/2025", "2025/AUT"... jamais autre chose que des segments simples
+    if (ROUTES[name]) return { route: name, param: /^[a-z0-9-]{1,32}(\/[a-z0-9-]{1,32}){0,2}$/i.test(param) ? param : '' };
     if (document.getElementById(name)) return null;
     return { route: 'accueil', param: '' };
 }

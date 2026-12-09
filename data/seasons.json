@@ -1,0 +1,211 @@
+{
+ "current": 2027,
+ "updated": {
+  "2027": "2026-12-09T17:23:35Z",
+  "2026": "2026-12-09T17:23:35Z",
+  "2025": "2026-12-09T17:23:35Z",
+  "2024": "2026-12-09T17:23:35Z",
+  "2023": "2026-12-09T17:23:35Z",
+  "2022": "2026-12-09T17:23:35Z",
+  "2021": "2026-12-09T17:23:35Z",
+  "2020": "2026-12-09T17:23:35Z",
+  "2019": "2026-12-09T17:23:35Z",
+  "2018": "2026-12-09T17:23:35Z",
+  "2017": "2026-12-09T17:23:35Z",
+  "2016": "2026-12-09T17:23:35Z",
+  "2015": "2026-12-09T17:23:35Z",
+  "2014": "2026-12-09T17:23:35Z",
+  "2013": "2026-12-09T17:23:35Z",
+  "2012": "2026-12-09T17:23:35Z"
+ },
+ "seasons": [
+  {
+   "year": 2027,
+   "calendar": true,
+   "standings": [],
+   "rounds": 22,
+   "finished": false,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2026,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 22,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2025,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 22,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2024,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 20,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2023,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 20,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2022,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 20,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2021,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 18,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2020,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 15,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2019,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 19,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2018,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 19,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2017,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 18,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2016,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 18,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2015,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 18,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2014,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 18,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2013,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 18,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  },
+  {
+   "year": 2012,
+   "calendar": true,
+   "standings": [
+    "motogp",
+    "moto2",
+    "moto3"
+   ],
+   "rounds": 18,
+   "finished": true,
+   "updated_at": "2026-12-09T17:23:35Z"
+  }
+ ]
+}

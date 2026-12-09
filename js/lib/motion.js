@@ -275,3 +275,12 @@ export function countdown(container, targetIso, onDone) {
     start();
     return () => { stop(); document.removeEventListener('visibilitychange', onVisibility); };
 }
+
+/** Remplace le texte d'un titre découpé lettre par lettre et rejoue son animation. */
+export function retitle(heading, text) {
+    if (!heading || heading.getAttribute('aria-label') === text) return;
+    heading.classList.remove('is-split', 'is-in');
+    heading.removeAttribute('aria-label');
+    heading.textContent = text;
+    splitText(heading.parentElement);
+}

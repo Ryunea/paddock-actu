@@ -3,7 +3,7 @@
 import { $, html, mount, safeUrl, applyVars } from '../lib/dom.js';
 import * as data from '../lib/data.js';
 import { flag, formatDate, frenchSpacing, gpName, dateRange, riderShort, manufacturerColor, plural, localDay } from '../lib/format.js';
-import { animate, marquee, countdown, splitText } from '../lib/motion.js';
+import { animate, marquee, countdown, retitle } from '../lib/motion.js';
 import { articleCard, articleUrl, kicker } from './cards.js';
 import { seasonState, riderPhoto } from '../lib/season.js';
 
@@ -57,7 +57,7 @@ function renderTicker(track, classification) {
     marquee(track);
 }
 
-function renderNextGp(container, calendar, gpCounts) {
+function renderNextGp(container, calendar, year, gpCounts) {
     if (stopCountdown) { stopCountdown(); stopCountdown = null; }
     const now = new Date();
     const index = calendar.findIndex(ev => new Date(ev.date_end) >= now);
@@ -67,7 +67,7 @@ function renderNextGp(container, calendar, gpCounts) {
     if (seasonOver) {
         retitle($('#next-title'), 'Saison terminée');
         const track = safeUrl(event.track_image);
-        const count = gpCounts[event.shortname] || 0;
+        const count = gpCounts[`${year}/${event.shortname}`] || 0;
         const nextYear = localDay(event.date_end).getFullYear() + 1;
         mount(container, html`
             <div class="next-info">
@@ -76,9 +76,9 @@ function renderNextGp(container, calendar, gpCounts) {
                 <p class="next-circuit">${event.circuit || ''}</p>
                 <p class="next-dates">${dateRange(event.date_start, event.date_end)}</p>
                 <p class="season-over">Rendez-vous en ${nextYear}. Le calendrier de la nouvelle saison s'affichera ici dès sa publication.</p>
-                <a class="btn" href="#calendrier/${event.shortname}">Revoir la fiche du Grand Prix${count ? ` (${plural(count, 'article')})` : ''}</a>
+                <a class="btn" href="#calendrier/${year}/${event.shortname}">Revoir la fiche du Grand Prix${count ? ` (${plural(count, 'article')})` : ''}</a>
             </div>
-            <a class="next-track track-reveal" href="#calendrier/${event.shortname}" aria-label="Tracé du circuit" data-reveal>
+            <a class="next-track track-reveal" href="#calendrier/${year}/${event.shortname}" aria-label="Tracé du circuit" data-reveal>
                 ${track ? html`<img src="${track}" alt="" width="600" height="400" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
             </a>`);
         animate(container);
@@ -86,10 +86,11 @@ function renderNextGp(container, calendar, gpCounts) {
     }
     const live = new Date(event.date_start) <= now;
     const track = safeUrl(event.track_image);
-    const count = gpCounts[event.shortname] || 0;
+    const count = gpCounts[`${year}/${event.shortname}`] || 0;
+    retitle($('#next-title'), 'Prochain départ');
     mount(container, html`
         <div class="next-info">
-            <p class="next-round">Manche ${event.round} sur ${calendar.length}</p>
+            <p class="next-round">${event.round === 1 ? `Ouverture de la saison ${year}` : `Manche ${event.round} sur ${calendar.length}`}</p>
             <h3 class="next-name"><span class="flag">${flag(event.country)}</span>${gpName(event)}</h3>
             <p class="next-circuit">${event.circuit || ''}</p>
             <p class="next-dates">${dateRange(event.date_start, event.date_end)}</p>
@@ -101,21 +102,13 @@ function renderNextGp(container, calendar, gpCounts) {
                     <span><b data-unit="m">00</b><small>minutes</small></span>
                     <span><b data-unit="s">00</b><small>secondes</small></span>
                 </div>`}
-            <a class="btn" href="#calendrier/${event.shortname}">Voir la fiche du Grand Prix${count ? ` (${plural(count, 'article')})` : ''}</a>
+            <a class="btn" href="#calendrier/${year}/${event.shortname}">Voir la fiche du Grand Prix${count ? ` (${plural(count, 'article')})` : ''}</a>
         </div>
-        <a class="next-track track-reveal" href="#calendrier/${event.shortname}" aria-label="Tracé du circuit" data-reveal>
+        <a class="next-track track-reveal" href="#calendrier/${year}/${event.shortname}" aria-label="Tracé du circuit" data-reveal>
             ${track ? html`<img src="${track}" alt="" width="600" height="400" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}
         </a>`);
-    if (!live) stopCountdown = countdown(container, event.date_start, () => renderNextGp(container, calendar, gpCounts));
+    if (!live) stopCountdown = countdown(container, event.date_start, () => renderNextGp(container, calendar, year, gpCounts));
     animate(container);
-}
-
-function retitle(heading, text) {
-    if (!heading || heading.getAttribute('aria-label') === text) return;
-    heading.classList.remove('is-split', 'is-in');
-    heading.removeAttribute('aria-label');
-    heading.textContent = text;
-    splitText(heading.parentElement);
 }
 
 function showError(container, message) {
@@ -143,22 +136,30 @@ export async function enter() {
     }).catch(() => {
         showError(hero, 'Les articles n\'ont pas pu être chargés. Rechargez la page pour réessayer.');
         return {};
-    }).then(gpCounts => {
-        data.calendar()
-            .then(calendar => {
-                if (!calendar.length) throw new Error('calendrier vide');
-                renderNextGp($('#next-gp'), calendar, gpCounts || {});
-            })
-            .catch(() => showError($('#next-gp'), 'Le calendrier n\'a pas pu être chargé. Rechargez la page pour réessayer.'));
+    }).then(async gpCounts => {
+        try {
+            const { year } = await data.pickSeason('calendar');
+            const calendar = await data.calendar(year);
+            if (!calendar.length) throw new Error('calendrier vide');
+            renderNextGp($('#next-gp'), calendar, year, gpCounts || {});
+        } catch (e) {
+            showError($('#next-gp'), "Le calendrier n'a pas pu être chargé. Rechargez la page pour réessayer.");
+        }
     });
 
-    Promise.all([data.standings('motogp'), data.riders(), data.calendar().catch(() => []), data.meta()])
-        .then(([classification, riders, calendar, meta]) => {
+    // Tour de chrono : dernier classement disponible (bilan de la saison passée en intersaison)
+    data.pickSeason('standings', null, 'motogp')
+        .then(({ year, entry }) => Promise.all([
+            data.standings('motogp', year), data.riders(), data.calendar(year).catch(() => []), year, entry
+        ]))
+        .then(([classification, riders, calendar, year, entry]) => {
             if (!classification.length) throw new Error('classement vide');
             renderTower($('#tower'), classification, riders);
             renderTicker($('#ticker'), classification);
-            const season = seasonState(calendar, meta, 'motogp');
-            if (season) $('#tower-round').textContent = `${season.done}/${season.total}`;
+            $('#tower-title').textContent = `MotoGP ${year}`;
+            const season = seasonState(calendar, entry, 'motogp');
+            if (season) $('#tower-round').textContent = season.remaining ? `${season.done}/${season.total}` : 'Final';
+            $('.tower-more').href = `#classements/motogp/${year}`;
         })
         .catch(() => {
             mount($('#tower'), html`<li class="empty">Classement indisponible pour le moment.</li>`);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Récupère les photos officielles des pilotes présents dans data/*.json et génère
+"""Récupère les photos officielles des pilotes présents dans data/<année>/*.json et génère
 deux vignettes légères par pilote dans img/riders/ :
   <uuid>-bust.webp  buste (podium)      <uuid>-head.webp  tête carrée (tableau)
 Le manifeste data/riders.json indique quels pilotes ont une image ; les sources
@@ -99,19 +99,25 @@ def make_thumbnails(png_bytes, uuid):
 def main():
     IMG_DIR.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(MANIFEST.read_text()) if MANIFEST.exists() else {}
-    meta = json.loads((ROOT / "data" / "meta.json").read_text()) if (ROOT / "data" / "meta.json").exists() else {}
-    season_year = meta.get("season_year")
+    seasons_file = ROOT / "data" / "seasons.json"
+    seasons = json.loads(seasons_file.read_text(encoding="utf-8")).get("seasons", []) if seasons_file.exists() else []
+    years = [s["year"] for s in seasons if s.get("standings")]
+    season_year = max(years, default=None)
 
+    # Photos : tous les pilotes des deux dernières saisons, et la catégorie reine pour les
+    # archives (les originaux pèsent ~4 Mo : inutile d'en télécharger des centaines).
     riders = {}
-    for cat in ("motogp", "moto2", "moto3"):
-        path = ROOT / "data" / f"{cat}.json"
-        if not path.exists():
-            continue
-        for item in json.loads(path.read_text()).get("classification", []):
-            rider = item.get("rider") or {}
-            # L'UUID sert de nom de fichier : on refuse tout ce qui n'en est pas un (../, /...)
-            if UUID_RE.match(str(rider.get("uuid") or "")):
-                riders[rider["uuid"]] = rider.get("full_name", "")
+    for year in years:
+        cats = ("motogp", "moto2", "moto3") if year >= season_year - 1 else ("motogp",)
+        for cat in cats:
+            path = ROOT / "data" / str(year) / f"{cat}.json"
+            if not path.exists():
+                continue
+            for item in json.loads(path.read_text(encoding="utf-8")).get("classification", []):
+                rider = item.get("rider") or {}
+                # L'UUID sert de nom de fichier : on refuse tout ce qui n'en est pas un (../, /...)
+                if UUID_RE.match(str(rider.get("uuid") or "")):
+                    riders.setdefault(rider["uuid"], rider.get("full_name", ""))
 
     updated, skipped, missing = 0, 0, 0
     for uuid, name in riders.items():

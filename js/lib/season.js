@@ -7,9 +7,10 @@ const POINTS_PER_ROUND = { motogp: 25 + 12, moto2: 25, moto3: 25 };
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /** Où en est la saison au moment où les classements ont été relevés. */
-export function seasonState(calendar, meta, category) {
+export function seasonState(calendar, season, category) {
     if (!calendar.length) return null;
-    const ref = meta && meta.updated_at ? new Date(meta.updated_at) : new Date();
+    // Date du relevé des points (seasons.json) ; à défaut, maintenant
+    const ref = season && season.updated_at ? new Date(season.updated_at) : new Date();
     const done = calendar.filter(ev => new Date(ev.date_end) <= ref).length;
     const remaining = calendar.length - done;
     return { done, total: calendar.length, remaining, pointsLeft: remaining * (POINTS_PER_ROUND[category] || 25) };

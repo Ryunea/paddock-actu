@@ -30,7 +30,7 @@ function stats(container, calendar, nextIndex) {
     const last = calendar[calendar.length - 1];
     const tiles = [
         { label: 'Manches disputées', value: html`<b data-count="${done}">${done}</b><small>sur ${calendar.length}</small>` },
-        { label: 'Prochain Grand Prix', value: next ? html`<b>${countdownLabel(next)}</b><small>${gpShort(next)}</small>` : html`<b>Saison terminée</b>` },
+        { label: 'Prochain Grand Prix', value: next ? html`<b>${countdownLabel(next)}</b><small>${gpShort(next)}</small>` : html`<b class="is-text">Saison terminée</b>` },
         { label: 'Fin de saison', value: html`<b>${shortDate(last.date_end)}</b><small>${gpShort(last)}</small>` }
     ];
     mount(container, tiles.map(t => html`

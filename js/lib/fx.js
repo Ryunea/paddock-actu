@@ -1,4 +1,4 @@
-// Effets « bord de piste » : curseur, aimantation, écran de chrono, volet de page,
+// Effets « bord de piste » : curseur, aimantation, volet de page,
 // cascades. Mêmes règles que motion.js : transform / opacity uniquement, une boucle rAF
 // qui s'arrête dès que rien ne bouge, tout coupé si moins d'animations est demandé.
 import { $$ } from './dom.js';
@@ -80,48 +80,6 @@ function initMagnet() {
     }, { passive: true });
 }
 
-/* ---------- Écran de chrono : les lettres défilent avant de se figer ---------- */
-
-const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-
-/** Fait défiler le texte d'un élément (texte seul) puis rétablit l'original. */
-export function scramble(el, duration = 520) {
-    if (reducedMotion || !el || el.children.length || el.dataset.scrambling) return;
-    const original = el.textContent;
-    if (!original.trim()) return;
-    el.dataset.scrambling = '1';
-    const start = performance.now();
-    const step = now => {
-        const t = Math.min(1, (now - start) / duration);
-        const settled = Math.floor(original.length * t);
-        let out = original.slice(0, settled);
-        for (let i = settled; i < original.length; i++) {
-            const ch = original[i];
-            out += /\s|[,.:'’-]/.test(ch) ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
-        }
-        el.textContent = out;
-        if (t < 1) requestAnimationFrame(step);
-        else { el.textContent = original; delete el.dataset.scrambling; }
-    };
-    requestAnimationFrame(step);
-}
-
-const SCRAMBLE_ON_VIEW = '.stat-label, .next-round, .cal-month, .kicker-gp, .tower-head .tower-round, .eyebrow';
-const scrambleObserver = 'IntersectionObserver' in window && !reducedMotion
-    ? new IntersectionObserver(entries => entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        scrambleObserver.unobserve(entry.target);
-        scramble(entry.target, 650);
-    }), { threshold: 0.6 })
-    : null;
-
-function initHoverScramble() {
-    document.addEventListener('pointerover', event => {
-        const el = event.target instanceof Element ? event.target.closest('.year-chip, .seg-btn, .footer-links a') : null;
-        if (el && !(event.relatedTarget instanceof Node && el.contains(event.relatedTarget))) scramble(el, 380);
-    });
-}
-
 /* ---------- Cascades : les enfants de [data-stagger] arrivent un par un ---------- */
 
 function stagger(root) {
@@ -196,7 +154,6 @@ export function flip(el) {
 export function fx(root) {
     if (reducedMotion || !root) return;
     stagger(root);
-    if (scrambleObserver) $$(SCRAMBLE_ON_VIEW, root).forEach(el => scrambleObserver.observe(el));
 }
 
 export function initFx() {
@@ -208,7 +165,6 @@ export function initFx() {
     if (finePointer) {
         initCursor();
         initMagnet();
-        initHoverScramble();
         initSpotlight();
     }
 }

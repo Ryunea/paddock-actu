@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- @head -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#16181d">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="PaddockActu" href="./feed.xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap">
+    <link rel="stylesheet" href="./css/main.css">
+    <script src="./js/boot.js"></script>
+    <script type="module" src="./js/app.js"></script>
+<!-- /@head -->
+    <title>Page introuvable - PaddockActu</title>
+    <meta name="robots" content="noindex">
+</head>
+
+<body data-root="./" data-page="404">
+
+<!-- @header -->
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="./#accueil" class="logo" aria-label="PaddockActu, accueil">
+                <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 24V8h7.5a5 5 0 0 1 0 10H13v6H9zm4-9.5h3.3a1.5 1.5 0 0 0 0-3H13v3z"/><path class="logo-bolt" d="M20 24l4-8h-3l4-8h3l-4 8h3l-6 8z"/></svg>
+                <span class="logo-word">Paddock<b>Actu</b></span>
+            </a>
+            <nav class="site-nav" aria-label="Navigation principale">
+                <ul>
+                    <li><a href="./#accueil" data-route="accueil">Accueil</a></li>
+                    <li><a href="./#tous-les-articles" data-route="tous-les-articles">Articles</a></li>
+                    <li><a href="./#classements" data-route="classements">Classements</a></li>
+                    <li><a href="./#calendrier" data-route="calendrier">Calendrier</a></li>
+                </ul>
+                <span class="nav-indicator" aria-hidden="true"></span>
+            </nav>
+        </div>
+        <div class="lap-progress" aria-hidden="true"><i></i></div>
+    </header>
+<!-- /@header -->
+
+    <main id="contenu" class="notfound">
+        <p class="notfound-code" aria-hidden="true">404</p>
+        <h1 class="section-title">Sortie de piste</h1>
+        <p class="muted">Cette page n'existe pas ou a été déplacée.</p>
+        <a class="btn" href="./#accueil">Revenir à l'accueil</a>
+    </main>
+
+<!-- @footer -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="footer-word" aria-hidden="true" data-split>PaddockActu</p>
+            <ul class="footer-links">
+                <li><a href="./#accueil">Accueil</a></li>
+                <li><a href="./#tous-les-articles">Articles</a></li>
+                <li><a href="./#classements">Classements</a></li>
+                <li><a href="./#calendrier">Calendrier</a></li>
+                <li><a href="./feed.xml">Flux RSS</a></li>
+            </ul>
+            <p class="footer-note">&copy; 2026 PaddockActu. Classements et calendrier issus des données officielles MotoGP, mis à jour automatiquement chaque jour.</p>
+        </div>
+    </footer>
+<!-- /@footer -->
+
+</body>
+</html>

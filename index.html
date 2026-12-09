@@ -1,243 +1,216 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
+<!-- @head -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>PaddockActu - Le site 100% Paddock</title>
-
-    <meta name="description" content="Toute l'actualité MotoGP, les analyses des Grands Prix, les classements et les coulisses du paddock en direct.">
-    <meta name="theme-color" content="#15151e">
-
-    <meta property="og:title" content="PaddockActu - Le site 100% Paddock">
-    <meta property="og:description" content="Retrouvez toutes les dernières infos du paddock MotoGP !">
-    <meta property="og:image" content="https://365austria.com/wp-content/uploads/2024/09/c_PhilipPlatzer_Bulle.jpg">
-    <meta property="og:type" content="website">
-
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#16181d">
+    <meta name="color-scheme" content="dark">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="application/rss+xml" title="PaddockActu" href="feed.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&display=swap">
+    <link rel="stylesheet" href="css/main.css">
+    <script src="js/boot.js"></script>
+    <script type="module" src="js/app.js"></script>
+<!-- /@head -->
+    <title>PaddockActu - Le site 100% Paddock</title>
+    <meta name="description" content="Toute l'actualité MotoGP, les résumés des Grands Prix, les classements et les coulisses du paddock.">
+    <link rel="canonical" href="https://ryunea.github.io/paddock-actu/">
+    <meta property="og:site_name" content="PaddockActu">
+    <meta property="og:title" content="PaddockActu - Le site 100% Paddock">
+    <meta property="og:description" content="Retrouvez toutes les dernières infos du paddock MotoGP.">
+    <meta property="og:image" content="https://365austria.com/wp-content/uploads/2024/09/c_PhilipPlatzer_Bulle.jpg">
+    <meta property="og:type" content="website">
+    <link rel="preload" href="data/articles/latest.json" as="fetch" crossorigin>
 </head>
 
-<body>
+<body data-root="" data-page="home">
 
+    <div class="lights" id="lights" aria-hidden="true">
+        <div class="lights-rig">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p class="lights-hint">Appuyez sur une touche pour passer</p>
+    </div>
+
+<!-- @header -->
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="site-header">
-        <div class="container">
-            <a href="#accueil" class="logo">Paddock<span>Actu</span></a>
+        <div class="header-inner">
+            <a href="#accueil" class="logo" aria-label="PaddockActu, accueil">
+                <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 24V8h7.5a5 5 0 0 1 0 10H13v6H9zm4-9.5h3.3a1.5 1.5 0 0 0 0-3H13v3z"/><path class="logo-bolt" d="M20 24l4-8h-3l4-8h3l-4 8h3l-6 8z"/></svg>
+                <span class="logo-word">Paddock<b>Actu</b></span>
+            </a>
             <nav class="site-nav" aria-label="Navigation principale">
                 <ul>
-                    <li><a href="#accueil">Accueil</a></li>
-                    <li><a href="#tous-les-articles">Articles</a></li>
-                    <li><a href="#classements">Classements</a></li>
-                    <li><a href="#calendrier">Calendrier</a></li>
+                    <li><a href="#accueil" data-route="accueil">Accueil</a></li>
+                    <li><a href="#tous-les-articles" data-route="tous-les-articles">Articles</a></li>
+                    <li><a href="#classements" data-route="classements">Classements</a></li>
+                    <li><a href="#calendrier" data-route="calendrier">Calendrier</a></li>
                 </ul>
+                <span class="nav-indicator" aria-hidden="true"></span>
             </nav>
         </div>
+        <div class="lap-progress" aria-hidden="true"><i></i></div>
     </header>
+<!-- /@header -->
 
-    <div id="page-accueil" class="page">
-        <section class="hero" id="hero" aria-label="À la une"></section>
+    <main id="contenu">
 
-        <main>
-            <section class="page-section">
-                <div class="container">
-                    <h2 class="section-title">Derniers articles</h2>
-                    <div class="news-grid" id="home-articles"></div>
-                    <p class="section-more"><a href="#tous-les-articles">Tous les articles &rarr;</a></p>
+        <!-- Accueil -->
+        <div id="page-accueil" class="page" data-route="accueil">
+            <section class="hero" aria-label="À la une">
+                <div class="hero-feature" id="hero">
+                    <div class="skeleton skeleton-hero"></div>
+                </div>
+                <aside class="tower" aria-labelledby="tower-title">
+                    <div class="tower-head">
+                        <h2 id="tower-title">Championnat MotoGP</h2>
+                        <span class="tower-round" id="tower-round"></span>
+                    </div>
+                    <ol class="tower-list" id="tower"></ol>
+                    <a class="tower-more" href="#classements">Voir le classement complet</a>
+                </aside>
+            </section>
+
+            <div class="ticker" aria-hidden="true">
+                <div class="ticker-track" id="ticker"></div>
+            </div>
+
+            <section class="section">
+                <div class="wrap">
+                    <div class="section-head">
+                        <h2 class="section-title" data-split>Derniers articles</h2>
+                        <a class="link-more" href="#tous-les-articles">Tous les articles</a>
+                    </div>
+                    <div class="bento" id="home-articles"></div>
                 </div>
             </section>
 
-            <section class="page-section">
-                <div class="container home-grid">
-                    <div>
-                        <h2 class="section-title">Prochain Grand Prix</h2>
-                        <div id="next-gp" class="next-gp">
-                            <p class="muted">Chargement du calendrier…</p>
+            <section class="section section-next" aria-labelledby="next-title">
+                <div class="wrap">
+                    <h2 class="section-title" id="next-title" data-split>Prochain départ</h2>
+                    <div id="next-gp" class="next-gp">
+                        <p class="muted">Chargement du calendrier…</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Catalogue -->
+        <div id="page-catalogue" class="page" data-route="tous-les-articles" hidden>
+            <section class="section section-top">
+                <div class="wrap">
+                    <div class="section-head">
+                        <h1 class="section-title section-title-xl" data-split>Tous les articles</h1>
+                        <p class="muted" id="catalogue-count" aria-live="polite"></p>
+                    </div>
+                    <div class="toolbar">
+                        <label class="search">
+                            <span class="visually-hidden">Rechercher un article</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                            <input type="search" id="search" placeholder="Rechercher un pilote, un circuit…" autocomplete="off" maxlength="80">
+                        </label>
+                        <div class="segmented" id="article-filters" role="group" aria-label="Filtrer par catégorie">
+                            <button type="button" class="seg-btn" data-filter="tous" aria-pressed="true">Tous</button>
+                            <button type="button" class="seg-btn" data-filter="motogp" aria-pressed="false">MotoGP</button>
+                            <button type="button" class="seg-btn" data-filter="moto2" aria-pressed="false">Moto2</button>
+                            <button type="button" class="seg-btn" data-filter="moto3" aria-pressed="false">Moto3</button>
+                            <button type="button" class="seg-btn" data-filter="paddock" aria-pressed="false">Paddock</button>
+                            <span class="seg-indicator" aria-hidden="true"></span>
                         </div>
                     </div>
+                    <div class="card-grid" id="all-articles"></div>
+                    <p id="no-articles" class="empty" hidden>Aucun article ne correspond. Essayez un autre mot ou une autre catégorie.</p>
+                    <div class="load-more">
+                        <button type="button" class="btn" id="load-more" hidden>Afficher plus d'articles</button>
+                    </div>
+                </div>
+            </section>
+        </div>
 
-                    <div>
-                        <h2 class="section-title">Top 3 MotoGP</h2>
+        <!-- Classements -->
+        <div id="page-classements" class="page" data-route="classements" hidden>
+            <section class="section section-top">
+                <div class="wrap">
+                    <div class="section-head">
+                        <h1 class="section-title section-title-xl" data-split>Classements</h1>
+                        <p class="muted" id="standings-context"></p>
+                    </div>
+                    <nav class="year-strip" id="standings-years" aria-label="Saison" hidden></nav>
+                    <div class="segmented" id="standings-tabs" role="tablist" aria-label="Catégorie">
+                        <button type="button" class="seg-btn" role="tab" data-cat="motogp" aria-selected="true" aria-controls="standings-panel">MotoGP</button>
+                        <button type="button" class="seg-btn" role="tab" data-cat="moto2" aria-selected="false" aria-controls="standings-panel">Moto2</button>
+                        <button type="button" class="seg-btn" role="tab" data-cat="moto3" aria-selected="false" aria-controls="standings-panel">Moto3</button>
+                        <span class="seg-indicator" aria-hidden="true"></span>
+                    </div>
+                    <div id="standings-panel" role="tabpanel" aria-live="polite">
+                        <div class="podium" id="podium"></div>
+                        <div class="stat-row" id="standings-stats"></div>
                         <div class="table-card">
-                            <table id="table-home-motogp" class="standings">
+                            <table class="standings">
+                                <caption class="visually-hidden">Classement des pilotes</caption>
                                 <thead>
                                     <tr>
-                                        <th>Pos.</th>
-                                        <th>Pilote</th>
-                                        <th class="team hide-sm">Écurie</th>
-                                        <th class="num">Points</th>
+                                        <th scope="col" class="c-pos">Pos.</th>
+                                        <th scope="col">Pilote</th>
+                                        <th scope="col" class="hide-md">Constructeur</th>
+                                        <th scope="col" class="hide-sm">Forme</th>
+                                        <th scope="col" class="num hide-sm">Vict.</th>
+                                        <th scope="col" class="num hide-sm">Podiums</th>
+                                        <th scope="col" class="num c-points">Points</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    <tr><td colspan="4" class="muted">Chargement…</td></tr>
-                                </tbody>
+                                <tbody id="standings-body" data-stagger></tbody>
                             </table>
                         </div>
-                        <p class="section-more"><a href="#classements">Classement complet &rarr;</a></p>
+                        <p class="legend muted">Forme : positions des trois derniers Grands Prix, du plus ancien au plus récent. NC : non classé ou absent.</p>
                     </div>
                 </div>
             </section>
-        </main>
-    </div>
+        </div>
 
-    <div id="page-catalogue" class="page hidden">
-        <section class="page-section">
-            <div class="container">
-                <h2 class="section-title">Tous les articles</h2>
-
-                <div class="filter-tags" id="article-filters">
-                    <button class="filter-btn active" data-filter="tous">Tous</button>
-                    <button class="filter-btn" data-filter="motogp">MotoGP</button>
-                    <button class="filter-btn" data-filter="moto2">Moto2</button>
-                    <button class="filter-btn" data-filter="moto3">Moto3</button>
-                    <button class="filter-btn" data-filter="paddock">Paddock</button>
-                </div>
-
-                <div class="news-grid" id="all-articles"></div>
-                <p id="no-articles" class="muted hidden">Aucun article dans cette catégorie pour le moment.</p>
-            </div>
-        </section>
-    </div>
-
-    <div id="page-classements" class="page hidden">
-        <section class="page-section">
-            <div class="container">
-                <h2 class="section-title">Classements pilotes</h2>
-
-                <div class="standings-toolbar">
-                    <div class="filter-tags" id="standings-tabs" role="tablist">
-                        <button class="filter-btn active" data-cat="motogp">MotoGP</button>
-                        <button class="filter-btn" data-cat="moto2">Moto2</button>
-                        <button class="filter-btn" data-cat="moto3">Moto3</button>
-                    </div>
-                    <span id="standings-context" class="muted"></span>
-                </div>
-
-                <div id="standings-panels">
-                    <div class="standings-panel" data-cat="motogp">
-                        <div class="podium" id="podium-motogp"></div>
-                        <div class="stat-row" id="stats-motogp"></div>
-                        <div class="table-card">
-                            <div class="table-wrap">
-                                <table id="table-motogp" class="standings standings-full">
-                                    <thead>
-                                        <tr>
-                                            <th>Pos.</th>
-                                            <th class="hide-sm">N°</th>
-                                            <th>Pilote</th>
-                                            <th class="team hide-sm">Écurie</th>
-                                            <th class="hide-md">Constructeur</th>
-                                            <th class="hide-sm">Forme</th>
-                                            <th class="num hide-sm">Vict.</th>
-                                            <th class="num hide-sm">Podiums</th>
-                                            <th class="num hide-sm">Écart</th>
-                                            <th class="num">Points</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr><td colspan="10" class="muted">Chargement…</td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
+        <!-- Calendrier -->
+        <div id="page-calendrier" class="page" data-route="calendrier" hidden>
+            <section class="section section-top">
+                <div class="wrap">
+                    <div id="calendar-list-view">
+                        <div class="section-head">
+                            <h1 class="section-title section-title-xl" id="calendar-title" data-split>Calendrier</h1>
                         </div>
+                        <nav class="year-strip" id="calendar-years" aria-label="Saison" hidden></nav>
+                        <div class="season-lap" id="season-lap"></div>
+                        <div class="stat-row" id="calendar-stats"></div>
+                        <ol id="calendar" class="calendar"></ol>
                     </div>
-                    <div class="standings-panel hidden" data-cat="moto2">
-                        <div class="podium" id="podium-moto2"></div>
-                        <div class="stat-row" id="stats-moto2"></div>
-                        <div class="table-card">
-                            <div class="table-wrap">
-                                <table id="table-moto2" class="standings standings-full">
-                                    <thead>
-                                        <tr>
-                                            <th>Pos.</th>
-                                            <th class="hide-sm">N°</th>
-                                            <th>Pilote</th>
-                                            <th class="team hide-sm">Écurie</th>
-                                            <th class="hide-md">Constructeur</th>
-                                            <th class="hide-sm">Forme</th>
-                                            <th class="num hide-sm">Vict.</th>
-                                            <th class="num hide-sm">Podiums</th>
-                                            <th class="num hide-sm">Écart</th>
-                                            <th class="num">Points</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr><td colspan="10" class="muted">Chargement…</td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="standings-panel hidden" data-cat="moto3">
-                        <div class="podium" id="podium-moto3"></div>
-                        <div class="stat-row" id="stats-moto3"></div>
-                        <div class="table-card">
-                            <div class="table-wrap">
-                                <table id="table-moto3" class="standings standings-full">
-                                    <thead>
-                                        <tr>
-                                            <th>Pos.</th>
-                                            <th class="hide-sm">N°</th>
-                                            <th>Pilote</th>
-                                            <th class="team hide-sm">Écurie</th>
-                                            <th class="hide-md">Constructeur</th>
-                                            <th class="hide-sm">Forme</th>
-                                            <th class="num hide-sm">Vict.</th>
-                                            <th class="num hide-sm">Podiums</th>
-                                            <th class="num hide-sm">Écart</th>
-                                            <th class="num">Points</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr><td colspan="10" class="muted">Chargement…</td></tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
+                    <div id="calendar-detail-view" hidden>
+                        <a href="#calendrier" class="back-link" id="calendar-back">Calendrier</a>
+                        <div id="gp-detail"></div>
                     </div>
                 </div>
+            </section>
+        </div>
+    </main>
 
-                <p class="standings-legend muted small">Forme : positions des trois derniers Grands Prix, du plus ancien au plus récent. NC : non classé ou absent.</p>
-            </div>
-        </section>
-    </div>
-
-    <div id="page-calendrier" class="page hidden">
-        <section class="page-section">
-            <div class="container">
-                <div id="calendar-list-view">
-                    <h2 class="section-title">Calendrier <span class="year" id="calendar-year"></span></h2>
-                    <div class="stat-row stat-row-3" id="calendar-stats"></div>
-                    <ol id="calendar" class="calendar">
-                        <li class="muted">Chargement du calendrier…</li>
-                    </ol>
-                </div>
-
-                <div id="calendar-detail-view" class="hidden">
-                    <a href="#calendrier" class="back-link">&larr; Calendrier</a>
-                    <div id="gp-detail"></div>
-                </div>
-            </div>
-        </section>
-    </div>
-
+<!-- @footer -->
     <footer class="site-footer">
-        <div class="container">
-            <a href="#accueil" class="logo">Paddock<span>Actu</span></a>
+        <div class="footer-inner">
+            <p class="footer-word" aria-hidden="true" data-split>PaddockActu</p>
             <ul class="footer-links">
                 <li><a href="#accueil">Accueil</a></li>
                 <li><a href="#tous-les-articles">Articles</a></li>
                 <li><a href="#classements">Classements</a></li>
                 <li><a href="#calendrier">Calendrier</a></li>
+                <li><a href="feed.xml">Flux RSS</a></li>
             </ul>
-            <p class="footer-note">&copy; 2026 PaddockActu. Classements et calendrier issus des données officielles MotoGP, mis à jour automatiquement.</p>
+            <p class="footer-note">&copy; 2026 PaddockActu. Classements et calendrier issus des données officielles MotoGP, mis à jour automatiquement chaque jour.</p>
         </div>
     </footer>
-
-    <script src="js/articles.js"></script>
-    <script src="js/app.js"></script>
+<!-- /@footer -->
 
 </body>
 </html>

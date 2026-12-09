@@ -1,0 +1,64 @@
+name: Construction du site
+
+# À chaque article ajouté ou modifié : régénère les pages, l'index des articles,
+# le sitemap et le flux RSS, puis les publie. Sur une pull request : vérifie seulement
+# que les articles sont valides (métadonnées, date, catégorie, aucun script).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'articles/**'
+      - 'templates/**'
+      - 'scripts/build.py'
+      - 'index.html'
+      - '404.html'
+  pull_request:
+    paths:
+      - 'articles/**'
+      - 'templates/**'
+      - 'scripts/build.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-site-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Valider les articles
+        run: python3 scripts/build.py
+
+  build:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Construire
+        run: python3 scripts/build.py
+
+      - name: Publier les fichiers générés
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add articles index.html 404.html data/articles feed.xml sitemap.xml
+          if git diff --staged --quiet; then
+            echo "Site déjà à jour"
+            exit 0
+          fi
+          git commit -m "bot: construction du site"
+          git pull --rebase --quiet
+          git push

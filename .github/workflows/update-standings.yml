@@ -8,34 +8,46 @@ on:
     - cron: '0 18 * * 0'
   workflow_dispatch:
 
+# Droits minimaux par défaut ; seule l'étape de publication écrit dans le dépôt
+permissions:
+  contents: read
+
+# Jamais deux exécutions en parallèle (évite les push concurrents)
+concurrency:
+  group: data-update
+  cancel-in-progress: false
+
 jobs:
   update-data:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
 
     steps:
       - name: Récupérer le code du dépôt
-        uses: actions/checkout@v4
+        # Action épinglée sur un commit (v4.2.2) : un tag peut être déplacé, pas un SHA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
 
       - name: Récupérer les classements et le calendrier
-        run: bash scripts/update-data.sh
+        run: python3 scripts/update-data.py
 
       - name: Mettre à jour les photos des pilotes
         run: |
-          python3 -m pip install --quiet pillow
+          python3 -m pip install --quiet --disable-pip-version-check 'pillow==11.3.0'
           python3 scripts/rider-images.py
 
       - name: Publier les modifications
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/*.json img/riders
-          # meta.json change à chaque exécution : on ne commite que si les données ont bougé
-          if git diff --staged --quiet -- ':!data/meta.json'; then
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/seasons.json data/riders.json data/[0-9][0-9][0-9][0-9] img/riders
+          # seasons.json change à chaque exécution (date) : on ne commite que si les données ont bougé
+          if git diff --staged --quiet -- ':!data/seasons.json'; then
             echo "Aucun changement dans les classements ni le calendrier"
             git reset -q
             exit 0
           fi
           git commit -m "bot: mise à jour des classements et du calendrier"
+          git pull --rebase --quiet
           git push

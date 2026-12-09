@@ -1,0 +1,717 @@
+{
+ "classification": [
+  {
+   "position": 1,
+   "points": 298,
+   "race_wins": 6,
+   "podiums": 12,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 3,
+    "MAL": 4,
+    "AUS": 1
+   },
+   "rider": {
+    "full_name": "Marc Marquez",
+    "number": 93,
+    "country": "ES",
+    "uuid": "23e50438-a657-4fb0-a190-3262b5472f29"
+   },
+   "team": {
+    "name": "Repsol Honda Team"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 2,
+   "points": 261,
+   "race_wins": 6,
+   "podiums": 8,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": 1,
+    "AUS": 13
+   },
+   "rider": {
+    "full_name": "Andrea Dovizioso",
+    "number": 4,
+    "country": "IT",
+    "uuid": "fe9fa956-0cd0-4009-9484-25e7cb5bdf88"
+   },
+   "team": {
+    "name": "Ducati Team"
+   },
+   "manufacturer": "Ducati"
+  },
+  {
+   "position": 3,
+   "points": 230,
+   "race_wins": 3,
+   "podiums": 7,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 12,
+    "MAL": 9,
+    "AUS": 3
+   },
+   "rider": {
+    "full_name": "Maverick Viñales",
+    "number": 25,
+    "country": "ES",
+    "uuid": "71df6f0d-51c3-4cdb-9f5c-51939e6f33f2"
+   },
+   "team": {
+    "name": "Movistar Yamaha MotoGP"
+   },
+   "manufacturer": "Yamaha"
+  },
+  {
+   "position": 4,
+   "points": 210,
+   "race_wins": 2,
+   "podiums": 9,
+   "sprint_wins": 0,
+   "position_change": 1,
+   "last_positions": {
+    "VAL": 1,
+    "MAL": 5,
+    "AUS": 12
+   },
+   "rider": {
+    "full_name": "Daniel Pedrosa",
+    "number": 26,
+    "country": "ES",
+    "uuid": "a8071fde-27fa-49f0-96c8-a53030fcd0dc"
+   },
+   "team": {
+    "name": "Repsol Honda Team"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 5,
+   "points": 208,
+   "race_wins": 1,
+   "podiums": 6,
+   "sprint_wins": 0,
+   "position_change": -1,
+   "last_positions": {
+    "VAL": 5,
+    "MAL": 7,
+    "AUS": 2
+   },
+   "rider": {
+    "full_name": "Valentino Rossi",
+    "number": 46,
+    "country": "IT",
+    "uuid": "d6f009a8-5a57-49b1-8c68-a9c78349d500"
+   },
+   "team": {
+    "name": "Movistar Yamaha MotoGP"
+   },
+   "manufacturer": "Yamaha"
+  },
+  {
+   "position": 6,
+   "points": 174,
+   "race_wins": 0,
+   "podiums": 3,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 2,
+    "MAL": 3,
+    "AUS": 4
+   },
+   "rider": {
+    "full_name": "Johann Zarco",
+    "number": 5,
+    "country": "FR",
+    "uuid": "4a439bde-305a-4995-b3e7-783fa99f784a"
+   },
+   "team": {
+    "name": "Monster Yamaha Tech 3"
+   },
+   "manufacturer": "Yamaha"
+  },
+  {
+   "position": 7,
+   "points": 137,
+   "race_wins": 0,
+   "podiums": 3,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": 2,
+    "AUS": 15
+   },
+   "rider": {
+    "full_name": "Jorge Lorenzo",
+    "number": 99,
+    "country": "ES",
+    "uuid": "d4eaf846-05bc-4a2a-86e4-0f93c27d3234"
+   },
+   "team": {
+    "name": "Ducati Team"
+   },
+   "manufacturer": "Ducati"
+  },
+  {
+   "position": 8,
+   "points": 124,
+   "race_wins": 0,
+   "podiums": 4,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 13,
+    "MAL": 6,
+    "AUS": 21
+   },
+   "rider": {
+    "full_name": "Danilo Petrucci",
+    "number": 9,
+    "country": "IT",
+    "uuid": "c403dc28-7881-4d3d-99d4-5fe5eb1236e5"
+   },
+   "team": {
+    "name": "OCTO Pramac Racing"
+   },
+   "manufacturer": "Ducati"
+  },
+  {
+   "position": 9,
+   "points": 112,
+   "race_wins": 0,
+   "podiums": 1,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 8,
+    "MAL": 15,
+    "AUS": 5
+   },
+   "rider": {
+    "full_name": "Cal Crutchlow",
+    "number": 35,
+    "country": "GB",
+    "uuid": "ec9adf3a-985f-4eb6-8ffd-54b688f49846"
+   },
+   "team": {
+    "name": "LCR Honda"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 10,
+   "points": 84,
+   "race_wins": 0,
+   "podiums": 1,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Jonas Folger",
+    "number": 94,
+    "country": "DE",
+    "uuid": "93d6c1b8-9853-4939-a926-f26593db8eaf"
+   },
+   "team": {
+    "name": "Monster Yamaha Tech 3"
+   },
+   "manufacturer": "Yamaha"
+  },
+  {
+   "position": 11,
+   "points": 82,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 1,
+   "last_positions": {
+    "VAL": 7,
+    "MAL": 8,
+    "AUS": 7
+   },
+   "rider": {
+    "full_name": "Jack Miller",
+    "number": 43,
+    "country": "AU",
+    "uuid": "b0c1fea6-2dd5-4e26-8a18-0ac9fe6870e4"
+   },
+   "team": {
+    "name": "EG 0,0 Marc VDS"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 12,
+   "points": 75,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": -1,
+   "last_positions": {
+    "VAL": null,
+    "MAL": 11,
+    "AUS": 17
+   },
+   "rider": {
+    "full_name": "Alvaro Bautista",
+    "number": 19,
+    "country": "ES",
+    "uuid": "47b6c685-654a-483c-b1ef-09724ac9bc34"
+   },
+   "team": {
+    "name": "Pull&Bear Aspar Team"
+   },
+   "manufacturer": "Ducati"
+  },
+  {
+   "position": 13,
+   "points": 70,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 2,
+   "last_positions": {
+    "VAL": 6,
+    "MAL": 17,
+    "AUS": 6
+   },
+   "rider": {
+    "full_name": "Andrea Iannone",
+    "number": 29,
+    "country": "IT",
+    "uuid": "8c0dc3c9-48bc-4e28-95c7-5671171ed7a6"
+   },
+   "team": {
+    "name": "Team SUZUKI ECSTAR"
+   },
+   "manufacturer": "Suzuki"
+  },
+  {
+   "position": 14,
+   "points": 64,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": -1,
+   "last_positions": {
+    "VAL": null,
+    "MAL": 13,
+    "AUS": 11
+   },
+   "rider": {
+    "full_name": "Scott Redding",
+    "number": 45,
+    "country": "GB",
+    "uuid": "48d39d4a-30fa-4764-a2e2-367869e19644"
+   },
+   "team": {
+    "name": "OCTO Pramac Racing"
+   },
+   "manufacturer": "Ducati"
+  },
+  {
+   "position": 15,
+   "points": 62,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": -1,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Aleix Espargaro",
+    "number": 41,
+    "country": "ES",
+    "uuid": "a2f51450-cb43-4d32-8eef-bda9ebb435ed"
+   },
+   "team": {
+    "name": "Aprilia Racing Team Gresini"
+   },
+   "manufacturer": "Aprilia"
+  },
+  {
+   "position": 16,
+   "points": 59,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 1,
+   "last_positions": {
+    "VAL": 4,
+    "MAL": null,
+    "AUS": 8
+   },
+   "rider": {
+    "full_name": "Alex Rins",
+    "number": 42,
+    "country": "ES",
+    "uuid": "04bf0ce4-5062-44fc-9745-ec85a8d8f8d3"
+   },
+   "team": {
+    "name": "Team SUZUKI ECSTAR"
+   },
+   "manufacturer": "Suzuki"
+  },
+  {
+   "position": 17,
+   "points": 55,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": -1,
+   "last_positions": {
+    "VAL": null,
+    "MAL": 10,
+    "AUS": 9
+   },
+   "rider": {
+    "full_name": "Pol Espargaro",
+    "number": 44,
+    "country": "ES",
+    "uuid": "b8b255af-e344-4ca7-818b-480c18a11088"
+   },
+   "team": {
+    "name": "Red Bull KTM Factory Racing"
+   },
+   "manufacturer": "KTM"
+  },
+  {
+   "position": 18,
+   "points": 45,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 16,
+    "MAL": null,
+    "AUS": 18
+   },
+   "rider": {
+    "full_name": "Loris Baz",
+    "number": 76,
+    "country": "FR",
+    "uuid": "6508f0c0-b702-4fd6-b887-9e70ebbdb2da"
+   },
+   "team": {
+    "name": "Reale Avintia Racing"
+   },
+   "manufacturer": "Ducati"
+  },
+  {
+   "position": 19,
+   "points": 35,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 1,
+   "last_positions": {
+    "VAL": 10,
+    "MAL": 18,
+    "AUS": 16
+   },
+   "rider": {
+    "full_name": "Tito Rabat",
+    "number": 53,
+    "country": "ES",
+    "uuid": "5de3cfeb-632b-474a-8bcf-bb1d5841827c"
+   },
+   "team": {
+    "name": "EG 0,0 Marc VDS"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 20,
+   "points": 32,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": -1,
+   "last_positions": {
+    "VAL": 14,
+    "MAL": null,
+    "AUS": 14
+   },
+   "rider": {
+    "full_name": "Karel Abraham",
+    "number": 17,
+    "country": "CZ",
+    "uuid": "18a36d21-4531-46f3-ba48-2c801703e409"
+   },
+   "team": {
+    "name": "Pull&Bear Aspar Team"
+   },
+   "manufacturer": "Ducati"
+  },
+  {
+   "position": 21,
+   "points": 29,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 1,
+   "last_positions": {
+    "VAL": 11,
+    "MAL": 12,
+    "AUS": 10
+   },
+   "rider": {
+    "full_name": "Bradley Smith",
+    "number": 38,
+    "country": "GB",
+    "uuid": "a0875b6b-ff29-40d8-93b4-88097b83fac0"
+   },
+   "team": {
+    "name": "Red Bull KTM Factory Racing"
+   },
+   "manufacturer": "KTM"
+  },
+  {
+   "position": 22,
+   "points": 28,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": -1,
+   "last_positions": {
+    "VAL": 15,
+    "MAL": 14,
+    "AUS": 20
+   },
+   "rider": {
+    "full_name": "Hector Barbera",
+    "number": 8,
+    "country": "ES",
+    "uuid": "b7374486-d13a-4177-af37-4d119fd3b2c9"
+   },
+   "team": {
+    "name": "Reale Avintia Racing"
+   },
+   "manufacturer": "Ducati"
+  },
+  {
+   "position": 23,
+   "points": 25,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 9,
+    "MAL": null,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Michele Pirro",
+    "number": 51,
+    "country": "IT",
+    "uuid": "7c653b2a-b493-436b-a77e-06a43b37b799"
+   },
+   "team": {
+    "name": "Ducati Team"
+   },
+   "manufacturer": "Ducati"
+  },
+  {
+   "position": 24,
+   "points": 11,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Mika Kallio",
+    "number": 36,
+    "country": "FI",
+    "uuid": "1733dda2-0ead-48c8-8b80-4ebaa82c1024"
+   },
+   "team": {
+    "name": "Red Bull KTM Factory Racing"
+   },
+   "manufacturer": "KTM"
+  },
+  {
+   "position": 25,
+   "points": 5,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": 19
+   },
+   "rider": {
+    "full_name": "Sam Lowes",
+    "number": 22,
+    "country": "GB",
+    "uuid": "2884c2c2-0c22-4958-9722-55e9ecd2b879"
+   },
+   "team": {
+    "name": "Aprilia Racing Team Gresini"
+   },
+   "manufacturer": "Aprilia"
+  },
+  {
+   "position": 26,
+   "points": 4,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Katsuyuki Nakasuga",
+    "number": 21,
+    "country": "JP",
+    "uuid": "d027b9d7-13ae-4947-958b-ef89a6985fc3"
+   },
+   "team": {
+    "name": "Yamalube Yamaha Factory Racing"
+   },
+   "manufacturer": "Yamaha"
+  },
+  {
+   "position": 27,
+   "points": 1,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Sylvain Guintoli",
+    "number": 50,
+    "country": "FR",
+    "uuid": "3f4a19c0-09ff-4106-82d3-0158309b9cc7"
+   },
+   "team": {
+    "name": "Team SUZUKI ECSTAR"
+   },
+   "manufacturer": "Suzuki"
+  },
+  {
+   "position": 28,
+   "points": 0,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": 17,
+    "MAL": 16,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Michael Van Der Mark",
+    "number": 60,
+    "country": "NL",
+    "uuid": "c6b31a66-9681-4918-8cf5-9f8db70a83e4"
+   },
+   "team": {
+    "name": "Monster Yamaha Tech 3"
+   },
+   "manufacturer": "Yamaha"
+  },
+  {
+   "position": 29,
+   "points": 0,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Takuya Tsuda",
+    "number": 12,
+    "country": "JP",
+    "uuid": "718be0ae-02cf-4999-8a0d-5aafd884e6a9"
+   },
+   "team": {
+    "name": "Team SUZUKI ECSTAR"
+   },
+   "manufacturer": "Suzuki"
+  },
+  {
+   "position": 30,
+   "points": 0,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": null
+   },
+   "rider": {
+    "full_name": "Hiroshi Aoyama",
+    "number": 7,
+    "country": "JP",
+    "uuid": "eee55d7a-a378-42d8-8906-6e2f0d124fd4"
+   },
+   "team": {
+    "name": "EG 0,0 Marc VDS"
+   },
+   "manufacturer": "Honda"
+  },
+  {
+   "position": 31,
+   "points": 0,
+   "race_wins": 0,
+   "podiums": 0,
+   "sprint_wins": 0,
+   "position_change": 0,
+   "last_positions": {
+    "VAL": null,
+    "MAL": null,
+    "AUS": 22
+   },
+   "rider": {
+    "full_name": "Broc Parkes",
+    "number": 23,
+    "country": "AU",
+    "uuid": "8b13afe3-6068-43e4-866b-209f8cb40f9f"
+   },
+   "team": {
+    "name": "Monster Yamaha Tech 3"
+   },
+   "manufacturer": "Yamaha"
+  }
+ ]
+}

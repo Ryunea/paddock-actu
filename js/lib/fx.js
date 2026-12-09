@@ -54,7 +54,7 @@ function initCursor() {
 
 /* ---------- Aimantation : les boutons se penchent vers la souris ---------- */
 
-const MAGNET_SELECTOR = '.btn, .site-nav a, .year-chip, .seg-btn, .tower-more, .logo, .gp-prev, .gp-next, .back-link';
+const MAGNET_SELECTOR = '.btn, .year-chip, .seg-btn, .tower-more, .logo, .gp-prev, .gp-next, .back-link';
 
 function initMagnet() {
     let current = null;
@@ -117,7 +117,7 @@ const scrambleObserver = 'IntersectionObserver' in window && !reducedMotion
 
 function initHoverScramble() {
     document.addEventListener('pointerover', event => {
-        const el = event.target instanceof Element ? event.target.closest('.site-nav a, .year-chip, .seg-btn, .footer-links a') : null;
+        const el = event.target instanceof Element ? event.target.closest('.year-chip, .seg-btn, .footer-links a') : null;
         if (el && !(event.relatedTarget instanceof Node && el.contains(event.relatedTarget))) scramble(el, 380);
     });
 }

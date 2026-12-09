@@ -1710,7 +1710,7 @@ body::before { animation: grain 0.9s steps(1) infinite; }
 .cursor.is-read .cursor-label { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
 /* Aimantation (propriété translate : se cumule avec les transform existants) */
-.btn, .site-nav a, .year-chip, .seg-btn, .tower-more, .logo, .gp-prev, .gp-next, .back-link {
+.btn, .year-chip, .seg-btn, .tower-more, .logo, .gp-prev, .gp-next, .back-link {
     translate: var(--mgx, 0) var(--mgy, 0);
     transition-property: translate, color, background, border-color, transform, gap, opacity;
     transition-duration: 0.35s;

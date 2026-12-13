@@ -1845,10 +1845,3 @@ body::before { animation: grain 0.9s steps(1) infinite; }
     pointer-events: none;
 }
 .card-media .media-main { z-index: 1; }
-
-/* Mode « remplir » (js/lib/media.js) : l'image couvre tout le cadre, sans fond flouté.
-   Cartes : le cadre a les proportions exactes de l'image, donc rien n'est coupé. */
-.card-media.is-fill { aspect-ratio: var(--ar); }
-.is-fill > .media-main { object-fit: cover; object-position: 50% 50%; }
-.is-fill .media-backdrop { display: none; }
-.card-lead .card-media.is-fill { aspect-ratio: auto; }

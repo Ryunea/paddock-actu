@@ -15,8 +15,9 @@ function renderFeature(container, article) {
     mount(container, html`
         <a class="feature" href="${articleUrl(article)}" data-tilt>
             <div class="feature-media" data-parallax>
-                ${image ? html`<img src="${image}" alt="" width="1600" height="900" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">` : ''}
+                ${image ? html`<img class="media-backdrop" src="${image}" alt="" aria-hidden="true" decoding="async" referrerpolicy="no-referrer">` : ''}
             </div>
+            ${image ? html`<img class="feature-image media-main" src="${image}" alt="" width="1600" height="900" fetchpriority="high" decoding="async" referrerpolicy="no-referrer">` : ''}
             <div class="feature-shade"></div>
             <div class="feature-lines" aria-hidden="true"></div>
             <div class="feature-body">

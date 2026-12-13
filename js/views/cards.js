@@ -25,7 +25,8 @@ export function articleCard(article, { variant = '', eager = false } = {}) {
     return html`
         <a class="card ${variant ? 'card-' + variant : ''}" href="${articleUrl(article)}" data-reveal data-tilt>
             <div class="card-media">
-                ${image ? html`<img src="${image}" alt="" width="800" height="450" decoding="async" referrerpolicy="no-referrer" ${eager ? '' : html`loading="lazy"`}>` : ''}
+                ${image ? html`<img class="media-backdrop" src="${image}" alt="" aria-hidden="true" decoding="async" referrerpolicy="no-referrer" ${eager ? '' : html`loading="lazy"`}>
+                <img class="media-main" src="${image}" alt="" width="800" height="450" decoding="async" referrerpolicy="no-referrer" ${eager ? '' : html`loading="lazy"`}>` : ''}
             </div>
             <div class="card-body">
                 ${kicker(article)}
